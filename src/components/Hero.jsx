@@ -33,27 +33,27 @@ const Hero = () => {
         className='h-full w-full'
       />
       <div className='absolute w-full flex flex-col items-center justify-center bottom-10 text-white'>
-        <h1 className='font-jolly text-5xl'>Mahmud Abdulazeez</h1>
+        <h1 className='font-jolly text-5xl'>Abraham John</h1>
         <p className='font-lexend bg-[#21ff60ad] text-black text-[0.8rem] px-4 py-1 font-bold rounded-md mt-1'>
-          Frontend Developer || Technical Writer
+          Software Engineer || Security Analyst
         </p>
         <div className='flex gap-6 mt-6 text-lg'>
           <a
-            href='https://www.linkedin.com/in/enesifrontenddev'
+            href='https://www.linkedin.com/in/Jabrahmjohns'
             target='_blank'
             className='hover:bg-[#21ff60ad] p-2 rounded-md'
           >
             <FaLinkedin />
           </a>
           <a
-            href='https://web.facebook.com/mahmud.mahmud.1000469'
+            href='https://web.facebook.com/jabrahamjohns'
             className='hover:bg-[#21ff60ad] p-2 rounded-md transition-all'
             target='_blank'
           >
             <FaFacebook />
           </a>
           <a
-            href='https://twitter.com/MahmudEnesi'
+            href='https://twitter.com/Jabrahamjohns'
             target='_blank'
             className='hover:bg-[#21ff60ad] p-2 rounded-md transition-all'
           >
