@@ -18,31 +18,28 @@ const AboutMe = () => {
     >
       <Title title='About Me' />
       <p className='text-lg dark:text-white/70 dark:font-[200] sm:px-6 lg:px-0 '>
-        I am a passionate{' '}
+        A experienced{' '}
         <span className='font-semibold dark:font-normal dark:text-white'>
-          Frontend Developer,
+          Fullstack Developer,
         </span>{' '}
-        technical writer, and open source enthusiast. I am a goal-oriented
-        person, with good teamwork, ability to communicate well, and also learn
-        fast.
-        <br />I hold a bachelors degree in{' '}
+        SecurityAnalyst, and OpenSource enthusiast.
+        <br /> With degrees in{' '}
         <span className='font-semibold dark:font-normal dark:text-white'>
-          Metallurgical and Materials Engineering.
+          Software Enginering, Cybersecurity & Mathematics & ComputerScience,
         </span>
         <br />
-        My <i>favorite part of programming</i> is the problem solving. My core
-        stack is{' '}
+        My <i>favorite part of programming</i> is the problem solving. My go to
+        Techstack is{' '}
         <span className='font-semibold dark:font-normal dark:text-white'>
-          NextJS and TypeScript
+          Python (Flask & Django),TailwindCss,Vscode and Git.
         </span>
-        . I am currently looking for an internship or junior frontend developer
+        . currently Open for CyberSecurtiy, Ntworking and Development
         roles.
         <br />
         <br />
-        When I'm not coding, I enjoy reading books, watching movies, and
-        watching football. I also{' '}
+        Gotta have a life outside profession and Socially I'm into Swimming, Novel & Poetry, Motorsports and Martials.{' '}
         <span className='font-semibold dark:font-normal dark:text-white'>
-          enjoy learning new things and staying up to date with new technologies
+          I'm a fanatic of continous professional and personal Development and Learning
         </span>
         .
       </p>
