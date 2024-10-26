@@ -64,14 +64,14 @@ const Hero = () => {
           <h1 className='text-center text-2xl px-5 dark:text-white/90 dark:font-[200] sm:px-16'>
             Hello,{' '}
             <span className='font-semibold dark:font-normal'>
-              I'm Mahmud Abdulazeez
+              I'm Abraham John
             </span>
             . I'm a{' '}
             <span className='font-semibold dark:font-normal'>
-              frontend developer, technical writer and open source enthusiast.
+              Fullstack Software Developer, Security Analyst and IT Support Specialist.
             </span>{' '}
-            I enjoy building <i>responsive and interactive</i> websites. My
-            focus is <u>React</u>
+            I enjoy building <i>responsive and interactive</i> websites Solutions. My
+            focus is <u>Python Flask</u> and not Forgetting <u>React</u>
           </h1>
           <aside className='flex flex-col gap-4 items-center sm:flex-row'>
             <a
@@ -96,14 +96,14 @@ const Hero = () => {
             <div className='flex gap-4 mt-4 sm:mt-0'>
               <a
                 className='bg-white rounded-full w-10 h-10 grid place-items-center text-gray-900 text-lg hover:scale-110 transition shadow-xl shadow-black/20 active:scale-105 dark:bg-white/20 dark:text-white/70'
-                href='https://www.linkedin.com/in/enesifrontenddev'
+                href='https://www.linkedin.com/in/Jabrahamjohns'
                 target='_blank'
               >
                 <FaLinkedin />
               </a>
               <a
                 className='bg-white rounded-full w-10 h-10 grid place-items-center text-gray-900 text-lg hover:scale-110 transition shadow-xl shadow-black/20 active:scale-105 dark:bg-white/20 dark:text-white/70'
-                href='https://www.github.com/Mahmud1087'
+                href='https://www.github.com/Jabrahamjohn'
                 target='_blank'
               >
                 <FaGithub />
