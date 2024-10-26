@@ -50,7 +50,7 @@ const Sidebar = ({ closeSidebar, sidebarOpen }) => {
               })}
             </aside>
             <a
-              href='https://github.com/Mahmud1087'
+              href='https://github.com/Jabrahamjohn'
               target='_blank'
               className='grid place-content-center mt-32 text-white text-2xl'
             >
