@@ -65,15 +65,15 @@ export const projectsData = [
 ] as const;
 
 export const skillsData = [
+  'Cyber Security', 'information Security', 'Network Security', 'IT Security & Support',
   'HTML',
-  'CSS',
   'JavaScript',
-  'Tailwind',
+  'TailwindCSS',
+  'Flask','Python',
   'Framer Motion',
   'NextJS',
   'React',
   'TypeScript',
-  'Figma',
-  'Bootstrap',
   'Git/Github',
+  'Web Development: Frontend, Backend, Performance, SEO]',
 ] as const;

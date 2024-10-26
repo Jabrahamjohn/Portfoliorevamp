@@ -1,7 +1,7 @@
 const Logo = () => {
   return (
     <h1 className='hidden text-gray-900 font-jolly text-3xl dark:text-white sm:block'>
-      AJ<span className='text-green-600'>NETS</span>
+      A<span className='text-green-600'>J</span>
     </h1>
   );
 };
