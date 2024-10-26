@@ -60,8 +60,8 @@ const ContactMe = () => {
       <Title title='Contact Me' />
       <p className='text-center mt-4 text-lg dark:text-white/70 dark:font-[200]'>
         Please contact me directly at{' '}
-        <a href='mailto:abdulazeezm578@gmail.com' className='underline'>
-          abdulazeezm578@gmail.com
+        <a href='mailto:jabrahamjohns@gmail.com' className='underline'>
+          jabrahamjohns@gmail.com
         </a>{' '}
         or through this form.
       </p>

@@ -1,6 +1,6 @@
 import Button from '../components/Button';
 import { motion } from 'framer-motion';
-import image4 from '../assets/image4.jpg';
+import aj from '../assets/aj.jpg';
 import image4Compressed from '../assets/compressed/image4.jpg';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import 'react-lazy-load-image-component/src/effects/blur.css';
@@ -20,7 +20,7 @@ const Home = () => {
         className='h-40 w-40 rounded-full shdw sm:h-56 sm:w-56 lg:hidden'
       >
         <LazyLoadImage
-          placeholderSrc={image4Compressed}
+          placeholderSrc={ajCompressed}
           effect='blur'
           wrapperProps={{
             style: {
@@ -29,7 +29,7 @@ const Home = () => {
               borderRadius: 'inherit',
             },
           }}
-          src={image4}
+          src={aj}
           alt='Developer image'
           className='w-full h-full rounded-[inherit] object-cover object-left-top'
         />
