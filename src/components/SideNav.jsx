@@ -43,7 +43,7 @@ const SideNav = () => {
       </article>
 
       <div className='grid place-items-end h-full mb-4 text-2xl text-white'>
-        <a href='https://www.github.com/Mahmud1087' target='_blank'>
+        <a href='https://www.github.com/Jabrahamjohn' target='_blank'>
           <FaGithub />
         </a>
       </div>
