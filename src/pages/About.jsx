@@ -18,29 +18,25 @@ const About = () => {
         className='flex flex-col gap-8 text-[#A79F9F] font-lexend leading-9 text-base mx-4 sm:mx-0 sm:text-[1.35rem] lg:leading-8 lg:text-sm'
       >
         <p>
-          HI! I go b  Abz Mahmud Enesi, a passionate junior front-end
-          developer and an aspiring technical writer.
+          HI! I go by Abraham John,  A software engineeer and Security Analyst.
           <br />
-          I hold a B. Eng. in Metallurgical and Materials Engineering from
-          Ahmadu Bello University (ABU), Nigeria and proudly a Graduate Member
-          of the Nigeria Society of Engineers (GMNSE).
+          My educational background spans from Bsc.Mathematics and computer Science to Cybersceurity and information systems Security.
           <br />
-          I embarked on my tech journey in 2022, starting with front-end
-          development. Committed to continuous learning and growth.
+          With over 4 years in the Technological Field, I have Experience in the following apsects:
+          <li> IT Support </li>
+          <li> Virtual Assistance </li>
+          <li> Software Engineering </li>
+          <li> Information Systems Security </li>
+          <li> CyberSeurity Analyst </li>
+          <li> Project Management </li>
           <br />
           <br />
-          I specialize in building interactive and aesthetically pleasing web
-          interfaces.
-          <br />
-          I am passionate about technical writing and also enthusiastic about
-          discussing front-end development and tech in general.
-          <br />I am open to internships, junior frontend roles, and also
+          I am open to internships, junior frontend roles, and also
           collaborating on web development projects.
         </p>
         <p className='mb-10 lg:mb-5'>
-          - Hard Skills: HTML, CSS, JavaScript, ReactJS, TailwindCSS, currently
-          exploring NodeJS and Python.
-          <br />- Soft Skills: Effective Communication, Teamwork, Resilience
+          - Technical Skills: Fullstack Web Development, Ethical Hacking and Python; Currently exploring React and Wordpress
+          <br />- Soft Skills: collaboration,
         </p>
       </motion.div>
       <Button link='/contact' title='Contact Me' />
