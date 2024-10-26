@@ -72,7 +72,7 @@ const Home = () => {
         </p>
       </motion.div>
 
-      <Button link='/about' title='Who is AJ' />
+      <Button link='/about' title='Who is AJ`' />
     </div>
   );
 };
