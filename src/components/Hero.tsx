@@ -6,8 +6,8 @@ import {
 } from 'react-icons/fa6';
 // import userImage from '../assets/headshot-image.jpg';
 // import userImage from '../assets/image4.jpg';
-import userImage from '../assets/img.jpg';
-import userImageCompressed from '../assets/compressed/img.jpg';
+import userImage from '../assets/aj.jpg';
+import userImageCompressed from '../assets/compressed/aj.jpg';
 // import userImage from '../assets/image3.jpg';
 import { useScrollView } from '../libs/hooks';
 import { useActiveSectionContext } from '../context/avtive-section-context';
