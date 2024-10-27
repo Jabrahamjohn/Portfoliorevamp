@@ -59,7 +59,7 @@ const ContactMe = () => {
       <ToastContainer />
       <Title title='Contact Me' />
       <p className='text-center mt-4 text-lg dark:text-white/70 dark:font-[200]'>
-        Please contact me directly at{' '}
+        Feel free contacting me directly at{' '} <br />
         <a href='mailto:jabrahamjohns@gmail.com' className='underline text-l'>
           jabrahamjohns@gmail.com
         </a>{' '} <br />
