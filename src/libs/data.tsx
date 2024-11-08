@@ -62,6 +62,15 @@ export const projectsData = [
     url: 'https://foodex-restaurant.netlify.app',
     compressedImg: compressedImg4,
   },
+  {
+    projectName: 'Gurdwara Siri Guru Singh Sabha Mombasa',
+    description: 'a website for a Sikh temple, providing information about the temple, events, services, and community activities.',
+    stackUsed: ['React', 'TailwindCSS', 'TypeScript'],
+    imageUrl: projectImg1,
+    url: 'https://sirigurusinghsabha.vercel.app/',
+    compressedImg: compressedImg1,
+  },
+  
 ] as const;
 
 export const skillsData = [
