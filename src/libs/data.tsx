@@ -3,6 +3,7 @@ import greenremedies from '../assets/greenremedies.png';
 import projectImg2 from '../assets/audiophile.png';
 import projectImg3 from '../assets/crappo.png';
 import projectImg4 from '../assets/foodex.png';
+import projectImg5 from '../assets/sirigurusinghsabha.png';
 import compressedImg1 from '../assets/compressed/audiophile.jpg';
 import compressedImg2 from '../assets/compressed/crappo.jpg';
 import compressedImg3 from '../assets/compressed/foodex.jpg';
@@ -67,7 +68,7 @@ export const projectsData = [
     projectName: 'Gurdwara Siri Guru Singh Sabha Mombasa',
     description: 'a website for a Sikh temple, providing information about the temple, events, services, and community activities.',
     stackUsed: ['React', 'TailwindCSS', 'TypeScript'],
-    imageUrl: projectImg1,
+    imageUrl: projectImg5,
     url: 'https://sirigurusinghsabha.vercel.app/',
     compressedImg: compressedImg5,
   },
