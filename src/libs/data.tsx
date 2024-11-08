@@ -7,6 +7,7 @@ import compressedImg1 from '../assets/compressed/audiophile.jpg';
 import compressedImg2 from '../assets/compressed/crappo.jpg';
 import compressedImg3 from '../assets/compressed/foodex.jpg';
 import compressedImg4 from '../assets/compressed/logisticsBlur.jpg';
+import compressedImg5 from '../assets/compressed/sirigurusinghsabha.png';
 
 export const navMenu = [
   { id: 1, title: 'Home', link: '#' },
@@ -68,7 +69,7 @@ export const projectsData = [
     stackUsed: ['React', 'TailwindCSS', 'TypeScript'],
     imageUrl: projectImg1,
     url: 'https://sirigurusinghsabha.vercel.app/',
-    compressedImg: compressedImg1,
+    compressedImg: compressedImg5,
   },
   
 ] as const;
