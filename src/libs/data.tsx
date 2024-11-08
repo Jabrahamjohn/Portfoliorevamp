@@ -3,7 +3,7 @@ import greenremedies from '../assets/greenremedies.png';
 import projectImg2 from '../assets/audiophile.png';
 import projectImg3 from '../assets/crappo.png';
 import projectImg4 from '../assets/foodex.png';
-import projectImg5 from '../assets/sirigurusinghsabha.png';
+import projectImg5 from '../assets/compressed/sirigurusinghsabha.png';
 import compressedImg1 from '../assets/compressed/audiophile.jpg';
 import compressedImg2 from '../assets/compressed/crappo.jpg';
 import compressedImg3 from '../assets/compressed/foodex.jpg';
