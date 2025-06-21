@@ -92,6 +92,8 @@ export const skillsData = [
   'Flask','Python',
   'Framer Motion',
   'NextJS',
+  'Wix Studio',
+  'Wordpress',
   'React',
   'TypeScript',
   'Git/Github',
