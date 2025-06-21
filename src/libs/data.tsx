@@ -9,6 +9,7 @@ import compressedImg2 from '../assets/compressed/crappo.jpg';
 import compressedImg3 from '../assets/compressed/foodex.jpg';
 import compressedImg4 from '../assets/compressed/logisticsBlur.jpg';
 import compressedImg5 from '../assets/compressed/sirigurusinghsabha.png';
+import projectImg6 from '../assets/compressed/racnyali.png';
 
 export const navMenu = [
   { id: 1, title: 'Home', link: '#' },
@@ -71,6 +72,14 @@ export const projectsData = [
     imageUrl: projectImg5,
     url: 'https://sirigurusinghsabha.vercel.app/',
     compressedImg: compressedImg5,
+  },
+  {
+    projectName: 'Racnyali',
+    description: 'A nonprofit organization website for the rotact nyali group showcasing their projects and about.',
+    stackUsed: ['React', 'TailwindCSS', 'TypeScript'],
+    imageUrl: projectImg6,
+    url: 'https://rotaractnyali.org/',
+    compressedImg: 'comporessedImg6',
   },
   
 ] as const;
