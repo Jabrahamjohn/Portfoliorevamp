@@ -63,7 +63,7 @@ const ContactMe = () => {
         <a href='mailto:jabrahamjohns@gmail.com' className='underline text-l'>
           jabrahamjohns@gmail.com
         </a>{' '} <br />
-        <a href="tel:+254758238617" className='text-xl'>+254758238617</a> <br />
+        <a href="tel:+254758238617" className='text-xl'>+254793329255</a> <br />
         or through this form.
       </p>
 
