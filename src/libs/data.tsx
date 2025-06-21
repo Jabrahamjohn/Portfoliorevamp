@@ -10,6 +10,7 @@ import compressedImg3 from '../assets/compressed/foodex.jpg';
 import compressedImg4 from '../assets/compressed/logisticsBlur.jpg';
 import compressedImg5 from '../assets/compressed/sirigurusinghsabha.png';
 import projectImg6 from '../assets/compressed/racnyali.png';
+import projectImg7 from '../assets/compressed/bli.png';
 
 export const navMenu = [
   { id: 1, title: 'Home', link: '#' },
@@ -80,6 +81,14 @@ export const projectsData = [
     imageUrl: projectImg6,
     url: 'https://rotaractnyali.org/',
     compressedImg: 'comporessedImg6',
+  },
+  {
+    projectName: 'Bada langauage institute',
+    description: 'A Learning management system and website for the Bada language institute, providing information about the institute, courses, and events.',
+    stackUsed: ['Wix Studio'],
+    imageUrl: projectImg7,
+    url: 'https://www.badaglobal-bli.com/',
+    compressedImg: 'compressedImg7',
   },
   
 ] as const;
