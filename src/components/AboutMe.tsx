@@ -25,21 +25,21 @@ const AboutMe = () => {
         SecurityAnalyst, and OpenSource enthusiast.
         <br /> With degrees in{' '}
         <span className='font-semibold dark:font-normal dark:text-white'>
-          Software Enginering, Cybersecurity, Mathematics & ComputerScience,
+          Software Engineering, Cybersecurity, Mathematics & Computer Science,
         </span>
         <br />
-        My <i>favorite part of programming</i> is the problem solving. My go to
-        Techstack is{' '}
+        My <i>favorite part of programming</i> is the problem solving. My go-to
+        tech stack is{' '}
         <span className='font-semibold dark:font-normal dark:text-white'>
-          Python (Flask & Django),TailwindCss,Vscode and Git.
+          Python (Flask & Django), TailwindCSS, VSCode and Git.
         </span>
-        . currently Open for CyberSecurtiy, Ntworking and Development
+        . Currently open for Cybersecurity, Networking and Development
         roles.
         <br />
         <br />
-        Gotta have a life outside profession and Socially I'm into Swimming, Novel & Poetry, Motorsports and Martials.{' '}
+        Gotta have a life outside profession — socially I'm into Swimming, Novels & Poetry, Motorsports and Martial Arts.{' '}
         <span className='font-semibold dark:font-normal dark:text-white'>
-          I'm a fanatic of continous professional and personal Development and Learning
+          I'm a fanatic of continuous professional and personal development and learning
         </span>
         .
       </p>

@@ -5,7 +5,7 @@ import ThemeSwitcher from './ThemeSwitcher';
 const Footer = () => {
   return (
     <footer className='mt-52 mb-10 text-center dark:text-white/70 dark:font-[200]'>
-      <p>&copy; 2024 Abraham John. All rights reserved.</p>
+      <p>&copy; 2026 Abraham John. All rights reserved.</p>
       <p className='font-semibold mt-5'>
         Built with React, Typescript, Tailwind CSS, Framer Motion, and EmailJs
       </p>

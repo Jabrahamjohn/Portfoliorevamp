@@ -23,11 +23,6 @@ const ContactMe = () => {
       closeOnClick: true,
     });
 
-  const validate = () => {
-    details.name === '' || details.email === '' || details.message === ''
-      ? msgEmpty()
-      : msgSent();
-  };
 
   const userDetails = {
     name: '',
@@ -37,8 +32,13 @@ const ContactMe = () => {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (details.name === '' || details.email === '' || details.message === '') {
+      msgEmpty();
+      return;
+    }
     sendCustomEmail(details);
     setDetails(userDetails);
+    msgSent();
   };
 
   const handleChange = (
@@ -63,7 +63,7 @@ const ContactMe = () => {
         <a href='mailto:jabrahamjohns@gmail.com' className='underline text-l'>
           jabrahamjohns@gmail.com
         </a>{' '} <br />
-        <a href="tel:+254758238617" className='text-xl'>+254793329255</a> <br />
+        <a href='tel:+254793329255' className='text-xl'>+254 793 329 255</a> <br />
         or through this form.
       </p>
 
@@ -130,7 +130,6 @@ const ContactMe = () => {
         <button
           type='submit'
           className='group flex items-center gap-3 mt-8 text-lg bg-gray-900 w-fit px-6 py-1 rounded-full text-white transition-all hover:scale-110 active:scale-105 dark:bg-gray-50/10'
-          onClick={validate}
         >
           submit{' '}
           <FaPaperPlane className='text-sm text-white/60 group-hover:-translate-y-1 transition-all' />

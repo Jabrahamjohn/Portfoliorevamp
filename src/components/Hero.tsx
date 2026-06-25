@@ -87,8 +87,8 @@ const Hero = () => {
             </a>
             <a
               className='group bg-white rounded-full w-fit flex items-center gap-3 py-[10px] px-6 font-semibold text-gray-900 hover:scale-110 transition shadow-xl shadow-black/20 active:scale-105 dark:bg-white/20 dark:text-white dark:font-[400]'
-              href='Abraham John Resume.pdf'
-              download={true}
+              href='Abraham_John_Resume.pdf'
+              download='Abraham John Resume.pdf'
             >
               Download CV{' '}
               <FaDownload className='group-hover:translate-y-[1.5px] text-gray-500 text-sm transition-all dark:text-gray-900' />

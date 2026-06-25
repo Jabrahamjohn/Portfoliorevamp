@@ -4,10 +4,10 @@ import projectImg2 from '../assets/audiophile.png';
 import projectImg3 from '../assets/crappo.png';
 import projectImg4 from '../assets/foodex.png';
 import projectImg5 from '../assets/compressed/sirigurusinghsabha.png';
-import compressedImg1 from '../assets/compressed/audiophile.jpg';
-import compressedImg2 from '../assets/compressed/crappo.jpg';
-import compressedImg3 from '../assets/compressed/foodex.jpg';
-import compressedImg4 from '../assets/compressed/logisticsBlur.jpg';
+import compressedImg1 from '../assets/compressed/logisticsBlur.jpg';
+import compressedImg2 from '../assets/compressed/audiophile.jpg';
+import compressedImg3 from '../assets/compressed/crappo.jpg';
+import compressedImg4 from '../assets/compressed/foodex.jpg';
 import compressedImg5 from '../assets/compressed/sirigurusinghsabha.png';
 import projectImg6 from '../assets/compressed/racnyali.png';
 import projectImg7 from '../assets/compressed/bli.png';
@@ -31,7 +31,7 @@ export const projectsData = [
     compressedImg: '',
   },
   {
-    projectName: 'Transit flow Logististcs',
+    projectName: 'Transit Flow Logistics',
     description:
       'A fully responsive landing page for a logistics company (TransitFlow)',
     stackUsed: ['React', 'TailwindCSS', 'Figma'],
@@ -42,7 +42,7 @@ export const projectsData = [
   {
     projectName: 'Audiophile E-commerce',
     description:
-      'A fully responsive and functional e-commerce website for a company that sells hadphones, earphones, and speakers',
+      'A fully responsive and functional e-commerce website for a company that sells headphones, earphones, and speakers',
     stackUsed: ['React', 'TailwindCSS', 'Framer Motion', 'Figma'],
     imageUrl: projectImg2,
     url: 'https://audiophile-estore.netlify.app',
@@ -75,20 +75,20 @@ export const projectsData = [
     compressedImg: compressedImg5,
   },
   {
-    projectName: 'Racnyali',
-    description: 'A nonprofit organization website for the rotact nyali group showcasing their projects and about.',
+    projectName: 'Rotaract Nyali',
+    description: 'A nonprofit organization website for the Rotaract Nyali group showcasing their projects and activities.',
     stackUsed: ['React', 'TailwindCSS', 'TypeScript'],
     imageUrl: projectImg6,
     url: 'https://rotaractnyali.org/',
-    compressedImg: 'comporessedImg6',
+    compressedImg: projectImg6,
   },
   {
-    projectName: 'Bada langauage institute',
-    description: 'A Learning management system and website for the Bada language institute, providing information about the institute, courses, and events.',
+    projectName: 'Bada Language Institute',
+    description: 'A learning management system and website for the Bada Language Institute, providing information about the institute, courses, and events.',
     stackUsed: ['Wix Studio'],
     imageUrl: projectImg7,
     url: 'https://www.badaglobal-bli.com/',
-    compressedImg: 'compressedImg7',
+    compressedImg: projectImg7,
   },
   
 ] as const;
@@ -106,5 +106,5 @@ export const skillsData = [
   'React',
   'TypeScript',
   'Git/Github',
-  'Web Development: Frontend, Backend, Performance, SEO]',
+  'Web Development: Frontend, Backend, Performance, SEO',
 ] as const;
