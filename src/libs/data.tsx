@@ -94,17 +94,18 @@ export const projectsData = [
 ] as const;
 
 export const skillsData = [
-  'Cyber Security', 'information Security', 'Network Security', 'IT Security & Support',
-  'HTML',
-  'JavaScript',
+  'Systems Architecture',
+  'Infrastructure Optimization',
+  'Cybersecurity',
+  'Network Security',
+  'DevSecOps',
+  'Incident Response',
+  'Python (Django/Flask)',
+  'React & TypeScript',
+  'PHP',
+  'API Integration',
   'TailwindCSS',
-  'Flask','Python',
-  'Framer Motion',
   'NextJS',
-  'Wix Studio',
-  'Wordpress',
-  'React',
-  'TypeScript',
   'Git/Github',
-  'Web Development: Frontend, Backend, Performance, SEO',
+  'IT Support',
 ] as const;

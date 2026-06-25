@@ -68,10 +68,10 @@ const Hero = () => {
             </span>
             . I'm a{' '}
             <span className='font-semibold dark:font-normal'>
-              Fullstack Software Developer, Security Analyst and IT Support Specialist.
+              Systems Architect, Technology Consultant and Cybersecurity Specialist.
             </span>{' '}
-            I enjoy building <i>responsive and interactive</i> websites Solutions. My
-            focus is <u>Python Flask</u> and not Forgetting <u>React</u>
+            I specialize in delivering <i>secure digital systems</i>, API-driven integrations, and infrastructure modernization. My
+            focus includes <u>Full-Stack Development</u> and <u>DevSecOps</u>.
           </h1>
           <aside className='flex flex-col gap-4 items-center sm:flex-row'>
             <a
@@ -87,8 +87,8 @@ const Hero = () => {
             </a>
             <a
               className='group bg-white rounded-full w-fit flex items-center gap-3 py-[10px] px-6 font-semibold text-gray-900 hover:scale-110 transition shadow-xl shadow-black/20 active:scale-105 dark:bg-white/20 dark:text-white dark:font-[400]'
-              href='Abraham_John_Resume.pdf'
-              download='Abraham John Resume.pdf'
+              href='Abraham John Resume_CV.pdf'
+              download='Abraham John Resume_CV.pdf'
             >
               Download CV{' '}
               <FaDownload className='group-hover:translate-y-[1.5px] text-gray-500 text-sm transition-all dark:text-gray-900' />

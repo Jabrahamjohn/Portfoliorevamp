@@ -20,21 +20,19 @@ const AboutMe = () => {
       <p className='text-lg dark:text-white/70 dark:font-[200] sm:px-6 lg:px-0 '>
         An experienced{' '}
         <span className='font-semibold dark:font-normal dark:text-white'>
-          Fullstack Developer,
+          Systems Architect and Technology Integration Consultant
         </span>{' '}
-        SecurityAnalyst, and OpenSource enthusiast.
-        <br /> With degrees in{' '}
+        with 5+ years of experience delivering secure digital systems across corporate environments.
+        <br /> I bridge the gap between{' '}
         <span className='font-semibold dark:font-normal dark:text-white'>
-          Software Engineering, Cybersecurity, Mathematics & Computer Science,
+          software delivery, cybersecurity, and business execution.
         </span>
         <br />
-        My <i>favorite part of programming</i> is the problem solving. My go-to
-        tech stack is{' '}
+        My expertise spans{' '}
         <span className='font-semibold dark:font-normal dark:text-white'>
-          Python (Flask & Django), TailwindCSS, VSCode and Git.
-        </span>
-        . Currently open for Cybersecurity, Networking and Development
-        roles.
+          Full-Stack Development (Python, Django, React, TypeScript),
+        </span>{' '}
+        Systems Integration, and Infrastructure Optimization. I am passionate about DevSecOps, compliance-aware system design, and building scalable architectures.
         <br />
         <br />
         Gotta have a life outside profession — socially I'm into Swimming, Novels & Poetry, Motorsports and Martial Arts.{' '}
