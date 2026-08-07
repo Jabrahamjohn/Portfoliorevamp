@@ -1,19 +1,22 @@
 import {
   AboutMe,
+  Certifications,
   ContactMe,
   Footer,
   Hero,
   HorizontalLine,
   Navbar,
   Projects,
+  SecurityLabs,
   Skills,
-} from './components/main';
-import ActiveSectionProvider from './context/avtive-section-context';
-import DarkModeContextProvider from './context/dark-mode-context';
+  Writeups,
+} from "./components/main";
+import ActiveSectionProvider from "./context/avtive-section-context";
+import DarkModeContextProvider from "./context/dark-mode-context";
 
 function App() {
   return (
-    <div className='bg-gray-100 h-full w-full grid place-items-center dark:bg-gray-900'>
+    <div className="bg-gray-100 h-full w-full grid place-items-center dark:bg-gray-900">
       <ActiveSectionProvider>
         <DarkModeContextProvider>
           <Navbar />
@@ -21,9 +24,15 @@ function App() {
           <HorizontalLine />
           <AboutMe />
           <HorizontalLine />
+          <Skills />
+          <HorizontalLine />
           <Projects />
           <HorizontalLine />
-          <Skills />
+          <SecurityLabs />
+          <HorizontalLine />
+          <Writeups />
+          <HorizontalLine />
+          <Certifications />
           <HorizontalLine />
           <ContactMe />
           <Footer />
