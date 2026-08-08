@@ -219,6 +219,12 @@ Before writing any code for a new project, the following documents must exist an
 - Implementation Plan (ordered phases with done criteria)
 No scaffolding, no migrations, no components until all 6 are present. If a document is missing, stop and create it — or flag NEEDS_CONTEXT.
  
+### 9. UI/UX Visual Verification — Non-Negotiable
+ 
+- Whenever UI/UX components are built, modified, or tested, visual verification is mandatory.
+- You MUST use the `browser_subagent` (or `chrome-devtools-mcp`) to visually confirm that the layout, navigation, and responsiveness render correctly across all required viewports (Mobile, Tablet, Desktop).
+- "It looks correct in the code" is not acceptable. You must run the dev server, navigate the UI with the browser tools, and confirm the actual rendered behavior before marking the task as DONE.
+ 
 ---
  
 ## Skill Authoring Standard
