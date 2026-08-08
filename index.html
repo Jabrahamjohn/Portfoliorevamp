@@ -59,6 +59,53 @@
       name="twitter:image"
       content="https://aj.ajnetworks.co/src/assets/aj.jpg"
     />
+
+    <!-- Structured Data (JSON-LD) for AEO & Knowledge Graphs -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://aj.ajnetworks.co/#person",
+            "name": "Abraham John",
+            "alternateName": "AJ",
+            "jobTitle": "Security Analyst & Cybersecurity Specialist",
+            "description": "Security Analyst and Cybersecurity Specialist based in Kenya, specializing in systems engineering, vulnerability assessments, security hardening, and DevSecOps.",
+            "url": "https://aj.ajnetworks.co/",
+            "sameAs": [
+              "https://github.com/Jabrahamjohn",
+              "https://www.linkedin.com/in/abraham-john-829396248/",
+              "https://x.com/Jabrahamjohns"
+            ],
+            "worksFor": {
+              "@type": "Organization",
+              "name": "AJNETWORKS"
+            },
+            "knowsAbout": [
+              "Cybersecurity",
+              "Security Analysis",
+              "Penetration Testing",
+              "Vulnerability Assessment",
+              "Systems Engineering",
+              "Network Security",
+              "DevSecOps",
+              "Software Architecture"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aj.ajnetworks.co/#website",
+            "url": "https://aj.ajnetworks.co/",
+            "name": "Abraham John Portfolio & Security Engineering Hub",
+            "description": "Official portfolio, security lab journal, case studies, and writeups of Abraham John (AJ).",
+            "publisher": {
+              "@id": "https://aj.ajnetworks.co/#person"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

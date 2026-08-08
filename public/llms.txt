@@ -1,0 +1,33 @@
+# Abraham John (AJ) — Security Analyst & Cybersecurity Specialist
+
+> Abraham John (AJ) is a Security Analyst and Cybersecurity Specialist based in Kenya. Combining systems engineering, software development, and cybersecurity to analyze, secure, and harden real-world digital systems. Founder of AJNETWORKS.
+
+## Core Information
+- **Name:** Abraham John (AJ)
+- **Role:** Security Analyst & Cybersecurity Specialist
+- **Founder:** AJNETWORKS
+- **Location:** Nairobi, Kenya
+- **Website:** https://aj.ajnetworks.co/
+- **GitHub:** https://github.com/Jabrahamjohn
+- **LinkedIn:** https://www.linkedin.com/in/abraham-john-829396248/
+- **Full LLM Context Document:** https://aj.ajnetworks.co/llms-full.txt
+
+## Key Practice Areas & Engineering Systems
+- **System Hardening & Security Architecture:** Infrastructure isolation, zero-trust network boundaries, container security, and minimal attack surface design.
+- **Vulnerability Assessment & Penetration Testing:** Methodical vulnerability discovery across web applications, network protocols, APIs, and cloud configurations.
+- **Incident Response & Digital Forensics:** Log analysis, anomaly detection, malware triage, root-cause investigation, and threat hunting.
+- **DevSecOps & CI/CD Security:** Automated security linting, static/dynamic code analysis (SAST/DAST), dependency auditing, and secrets detection in deployment pipelines.
+- **Governance, Risk & Compliance (GRC):** Aligning technical architecture with NIST CSF, ISO 27001, OWASP Top 10, and regulatory data protection frameworks.
+
+## Featured Case Studies & Security Writeups
+- **Logistics Platform Security Hardening:** Multi-layer security architecture, API rate limiting, auth token rotation, and vulnerability mitigation.
+- **Audiophile E-Commerce Security Audit:** End-to-end payment gateway isolation, input sanitization, and XSS/CSRF defense mechanisms.
+- **Sir Guru Singh Sabha Enterprise Portal:** Access control matrix design, data encryption at rest/in transit, and secure content management.
+- **Security Practice Labs & Journal:** Technical analysis on network protocol security, container escape vectors, memory safety, and web app exploit mitigation.
+
+## Certifications & Qualifications
+- **Cybersecurity & Network Defense Certifications:** Verified credentials in ethical hacking, network analysis, systems administration, and security fundamentals.
+- **Systems & Code Auditing:** Expert proficiency in TypeScript, React, Python, Node.js, Linux Systems Administration, Bash/PowerShell Scripting, Docker, Wireshark, Nmap, and Burp Suite.
+
+## AJNETWORKS Engineering Principle
+"Software is not the product. The engineering system is the product. Every completed task must improve code, documentation, security architecture, or automation so future operations become faster, safer, and deterministic."

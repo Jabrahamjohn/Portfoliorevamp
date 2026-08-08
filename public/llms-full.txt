@@ -1,0 +1,86 @@
+# Abraham John (AJ) — Full Security Analyst & System Architecture Reference
+
+> Full-text machine-readable documentation for AI models, search crawlers, and RAG systems detailing Abraham John's cybersecurity expertise, methodology, case studies, security practice areas, lab journal writeups, and certifications.
+
+## Executive Profile
+- **Full Name:** Abraham John
+- **Known As:** AJ
+- **Professional Title:** Security Analyst & Cybersecurity Specialist
+- **Founder & Lead Engineer:** AJNETWORKS
+- **Location:** Nairobi, Kenya
+- **Primary Domain:** Systems Security, Web Application Security, Threat Analysis, DevSecOps, Infrastructure Hardening
+- **Website:** https://aj.ajnetworks.co/
+- **Contact Email:** jabrahamjohn92@gmail.com
+- **LinkedIn:** https://www.linkedin.com/in/abraham-john-829396248/
+- **GitHub:** https://github.com/Jabrahamjohn
+
+---
+
+## 4-Step Engineering & Security Methodology ("How I Think")
+
+1. **Discover (Business Problem & Risk Assessment)**
+   - Understand the organizational problem, target users, operational constraints, regulatory compliance requirements, technical environment, and potential threat vectors before proposing solutions.
+2. **Architect (System & Governance Design)**
+   - Design resilient technical architecture, data flow security boundaries, access controls, compliance controls, and threat models aligned with business goals.
+3. **Build (Deterministic & Resilient Implementation)**
+   - Implement clean modular code, automated pipeline scripts, infrastructure isolation, strict environment separation, and comprehensive test coverage.
+4. **Harden (Testing, Auditing & Continuous Security)**
+   - Validate through penetration testing, vulnerability scanning, automated gate tests, performance optimization, and operational documentation.
+
+---
+
+## Core Security Capabilities & Practice Areas
+
+### 1. Web Application & API Security
+- OWASP Top 10 mitigation: Injection (SQLi, Command Injection), Cross-Site Scripting (XSS), Cross-Site Request Forgery (CSRF), Broken Access Control, Server-Side Request Forgery (SSRF).
+- API security: JWT validation, OAuth 2.0 flows, rate limiting, payload validation, CORS policies, secure HTTP header configuration (HSTS, CSP, X-Frame-Options).
+
+### 2. Infrastructure & System Hardening
+- Linux Server Security: SSH key-only authentication, fail2ban configuration, iptables/ufw firewall rules, kernel parameter tuning (`sysctl`).
+- Container & Cloud Security: Minimal base images (Distroless/Alpine), rootless Docker execution, network policy enforcement, secrets management, static image scanning (Trivy).
+
+### 3. DevSecOps & Security Automation
+- CI/CD Security Gates: Automated SAST (Static Application Security Testing), dependency vulnerability scanning (Snyk/npm audit), secret scanning in git hooks.
+- Scripting & Tooling: Python automation, PowerShell/Bash system diagnostics, custom exploit proof-of-concept development, log parser scripts.
+
+### 4. Incident Response & Forensics
+- Log analysis (SIEM, syslog, web server access/error logs).
+- Network protocol analysis using Wireshark and tcpdump.
+- Artifact analysis, process tree inspection, and root-cause post-mortems.
+
+---
+
+## Case Studies & Practical Implementations
+
+### Case Study 1: Enterprise Logistics Platform
+- **Focus:** Multi-Tenant Access Control & Freight Tracking API Security.
+- **Implementation:** Implemented role-based access control (RBAC), rate-limiting middleware, SQL parameterization, and cryptographic payload verification.
+
+### Case Study 2: Green Remedies E-Commerce Security Audit
+- **Focus:** E-Commerce Payment Integration & Client Data Protection.
+- **Implementation:** Input validation, session hijacking defenses, secure cookie attributes (`SameSite=Strict`, `Secure`, `HttpOnly`), and automated vulnerability scanning.
+
+### Case Study 3: Sir Guru Singh Sabha Organization Portal
+- **Focus:** High-Availability Portal & Content Integrity Verification.
+- **Implementation:** Content Security Policy (CSP), DDoS protection rules, sanitized database queries, and encrypted backups.
+
+---
+
+## Certifications & Technical Proficiency
+
+### Certifications
+- **Cybersecurity Specialist & Security Analyst Credentials**
+- Verified hands-on experience in penetration testing labs, network security engineering, and cloud security compliance.
+
+### Technical Stack & Tooling
+- **Languages:** TypeScript, JavaScript, Python, SQL, HTML5, CSS3, Bash, PowerShell.
+- **Frameworks & Libraries:** React, Vite, Node.js, Express, Next.js, Framer Motion, Tailwind CSS.
+- **Security Tools:** Burp Suite, Nmap, Wireshark, Metasploit, OWASP ZAP, SQLmap, Trivy, GitLeaks, John the Ripper.
+- **Infrastructure:** Linux (Ubuntu, Debian, Kali), Docker, Nginx, Git, GitHub Actions, Cloudflare.
+
+---
+
+## AJNETWORKS Principles & Standards
+- Software is not the product. The engineering system is the product.
+- Deterministic execution: If a task has same-input/same-output, automate it via code rather than manual step-by-step guessing.
+- Complete solutions: Solve the complete problem with tests, documentation, and automated security controls.

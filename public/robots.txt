@@ -1,0 +1,30 @@
+User-agent: *
+Allow: /
+
+# Directives for AI Search and RAG Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# LLM Machine Readable Content
+Sitemap: https://aj.ajnetworks.co/llms.txt

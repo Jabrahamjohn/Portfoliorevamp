@@ -18,11 +18,13 @@ import ContactMe from "./ContactMe";
 import Footer from "./Footer";
 import ThemeSwitcher from "./ThemeSwitcher";
 import Certifications from "./Certifications";
+import MobileNav from "./MobileNav";
 
 export {
   Navbar,
   Logo,
   NavLinks,
+  MobileNav,
   Hero,
   HorizontalLine,
   FounderAbout,

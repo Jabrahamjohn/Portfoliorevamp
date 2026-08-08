@@ -8,18 +8,18 @@ const NavLinks = () => {
     useActiveSectionContext();
 
   return (
-    <ul className='flex gap-5 gap-y-2 justify-center items-center font-spartan bg-white backdrop-filter backdrop-blur-[10px] bg-opacity-80 py-[10px] px-5 tracking-wider border border-black/10 shadow-lg shadow-black/10 dark:bg-gray-950 dark:bg-opacity-80 w-full flex-wrap sm:rounded-full sm:gap-12 sm:gap-y-0 sm:justify-start sm:px-7 sm:py-[10px] sm:flex-nowrap sm:w-fit'>
+    <ul className="hidden lg:flex items-center gap-3 xl:gap-5 font-spartan bg-white/80 dark:bg-gray-950/80 backdrop-blur-md py-2.5 px-6 tracking-wider border border-black/10 dark:border-white/10 shadow-lg rounded-full w-auto">
       {navMenu.map((menu) => {
         const { id, title, link } = menu;
         return (
-          <li key={id} className='relative px-[10px] py-[2px]'>
+          <li key={id} className="relative px-2 py-1 text-xs xl:text-sm font-medium whitespace-nowrap">
             <a
               href={link}
               className={clsx(
-                'text-gray-500 transition-all hover:text-gray-950 dark:text-white/70 dark:font-[250] dark:hover:text-white',
-                {
-                  'text-gray-950 dark:text-white/100': activeSection === title,
-                }
+                "transition-all hover:text-gray-950 dark:hover:text-white",
+                activeSection === title
+                  ? "text-gray-950 dark:text-white font-semibold"
+                  : "text-gray-600 dark:text-gray-400"
               )}
               onClick={() => {
                 setActiveSection(title);
@@ -30,13 +30,13 @@ const NavLinks = () => {
             </a>
             {title === activeSection && (
               <motion.span
-                layoutId='activeSection'
+                layoutId="activeSection"
                 transition={{
-                  type: 'spring',
+                  type: "spring",
                   stiffness: 380,
                   damping: 30,
                 }}
-                className='absolute inset-0 bg-gray-200 -z-10 rounded-full dark:bg-gray-800'
+                className="absolute inset-0 bg-gray-200/80 -z-10 rounded-full dark:bg-gray-800/80"
               ></motion.span>
             )}
           </li>
