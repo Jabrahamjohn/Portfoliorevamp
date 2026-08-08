@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test:gate": "vitest run tests/gate/certifications.test.ts",
     "test:eval": "vitest run tests/evals/certifications.eval.test.ts",
-    "test": "vitest run tests/gate/ tests/evals/"
+    "test": "vitest run tests/gate/ tests/evals/",
+    "sync-rules": "powershell.exe -ExecutionPolicy Bypass -File scripts/sync_agent_rules.ps1"
   },
   "dependencies": {
     "@emailjs/browser": "^4.3.3",
