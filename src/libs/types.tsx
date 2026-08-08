@@ -1,6 +1,6 @@
 import { navMenu } from "../libs/data";
 
-export type SectionNameType = (typeof navMenu)[number]["title"];
+export type SectionNameType = (typeof navMenu)[number]["title"] | "Projects" | "Labs" | "Skills";
 
 export type UserDetailsType = {
   name: string;
@@ -36,6 +36,71 @@ export type ProjectData = {
 export type SkillCategory = {
   title: string;
   skills: readonly string[];
+};
+
+export type MethodologyStage = {
+  stepNumber: string;
+  name: "Discover" | "Architect" | "Build" | "Secure" | "Deploy" | "Support";
+  summary: string;
+  details: string;
+  iconName: string;
+};
+
+export type CaseStudyData = {
+  id: string;
+  title: string;
+  category: string;
+  statusLabel: "Delivered" | "Rebuild / In Progress";
+  problem: string;
+  role: string;
+  analysis: string;
+  approach: string;
+  architecture: string;
+  security: string;
+  stackUsed: readonly string[];
+  outcome: string;
+  evidenceText: string;
+  imageUrl?: string;
+  url?: string;
+  github?: string;
+  writeupSlug?: string;
+};
+
+export type SecurityCapabilityGroup = {
+  title: string;
+  items: readonly string[];
+};
+
+export type LabJournalEntry = {
+  id: string;
+  title: string;
+  date: string;
+  category:
+    | "SOC / Monitoring"
+    | "Network Security"
+    | "Vulnerability Assessment"
+    | "Incident Analysis"
+    | "Threat Detection"
+    | "Application Security"
+    | "Security Governance"
+    | "CTF / Lab";
+  objective: string;
+  environment: string;
+  tools: readonly string[];
+  evidence: string;
+  analysis: string;
+  findings: string;
+  recommendation: string;
+  lessonsLearned: string;
+  githubUrl?: string;
+  writeupUrl?: string;
+};
+
+export type TimelineItem = {
+  year: string;
+  title: string;
+  organization: string;
+  description: string;
 };
 
 export type CertificationCategory =

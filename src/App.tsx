@@ -1,15 +1,19 @@
 import {
-  AboutMe,
+  Navbar,
+  Hero,
+  HorizontalLine,
+  FounderAbout,
+  HowIThink,
+  WhySecuritySystems,
+  CaseStudies,
+  SecurityPractice,
+  LabJournal,
+  Writeups,
+  AJNetworksBridge,
+  FounderTimeline,
   Certifications,
   ContactMe,
   Footer,
-  Hero,
-  HorizontalLine,
-  Navbar,
-  Projects,
-  SecurityLabs,
-  Skills,
-  Writeups,
 } from "./components/main";
 import ActiveSectionProvider from "./context/avtive-section-context";
 import DarkModeContextProvider from "./context/dark-mode-context";
@@ -22,15 +26,23 @@ function App() {
           <Navbar />
           <Hero />
           <HorizontalLine />
-          <AboutMe />
+          <FounderAbout />
           <HorizontalLine />
-          <Skills />
+          <HowIThink />
           <HorizontalLine />
-          <Projects />
+          <WhySecuritySystems />
           <HorizontalLine />
-          <SecurityLabs />
+          <CaseStudies />
+          <HorizontalLine />
+          <SecurityPractice />
+          <HorizontalLine />
+          <LabJournal />
           <HorizontalLine />
           <Writeups />
+          <HorizontalLine />
+          <AJNetworksBridge />
+          <HorizontalLine />
+          <FounderTimeline />
           <HorizontalLine />
           <Certifications />
           <HorizontalLine />

@@ -18,65 +18,325 @@ import type {
   CertificationData,
   EducationData,
   LabData,
+  MethodologyStage,
+  CaseStudyData,
+  SecurityCapabilityGroup,
+  LabJournalEntry,
+  TimelineItem,
 } from "./types";
 
 // ─── Navigation ─────────────────────────────────────────────
 
 export const navMenu = [
   { id: 1, title: "Home", link: "#" },
-  { id: 2, title: "About", link: "#about" },
-  { id: 3, title: "Skills", link: "#skills" },
-  { id: 4, title: "Projects", link: "#projects" },
-  { id: 5, title: "Labs", link: "#labs" },
-  { id: 6, title: "Writeups", link: "#writeups" },
-  { id: 7, title: "Certifications", link: "#certifications" },
-  { id: 8, title: "Contact", link: "#contact" },
+  { id: 2, title: "About", link: "#founder" },
+  { id: 3, title: "Methodology", link: "#how-i-think" },
+  { id: 4, title: "Why Security", link: "#why-security" },
+  { id: 5, title: "Case Studies", link: "#case-studies" },
+  { id: 6, title: "Security Practice", link: "#security-practice" },
+  { id: 7, title: "Lab Journal", link: "#labs" },
+  { id: 8, title: "Writeups", link: "#writeups" },
+  { id: 9, title: "AJNETWORKS", link: "#ajnetworks" },
+  { id: 10, title: "Experience", link: "#timeline" },
+  { id: 11, title: "Certifications", link: "#certifications" },
+  { id: 12, title: "Contact", link: "#contact" },
 ] as const;
 
-// ─── Skills (Grouped) ──────────────────────────────────────
+// ─── SYSTEM 02: Methodology Data (How I Think) ──────────────────────────
 
-export const skillCategories: SkillCategory[] = [
+export const methodologyData: MethodologyStage[] = [
   {
-    title: "Security & Analysis",
-    skills: [
-      "Security Analysis",
-      "Network Security",
-      "Vulnerability Assessment",
-      "Security Auditing",
-      "Access Control & IAM",
-      "Authentication & Authorization",
-      "Incident Response",
-      "Compliance-Aware Design",
-      "Secure Systems Architecture",
+    stepNumber: "01",
+    name: "Discover",
+    summary: "Business Problem & Risk Assessment",
+    details:
+      "Understand the organizational problem, target users, operational constraints, regulatory compliance requirements, technical environment, and potential threat vectors before proposing solutions.",
+    iconName: "Search",
+  },
+  {
+    stepNumber: "02",
+    name: "Architect",
+    summary: "System & Governance Design",
+    details:
+      "Design resilient application architecture, cloud/server infrastructure, API boundary contracts, role-based access control policies, data schemas, and immutable audit logs.",
+    iconName: "DraftingCompass",
+  },
+  {
+    stepNumber: "03",
+    name: "Build",
+    summary: "Engineering & Implementation",
+    details:
+      "Develop robust solutions using modern engineering practices, clean code standards, typed interfaces (Django DRF, React, TypeScript, PostgreSQL), and deterministic tooling.",
+    iconName: "Code",
+  },
+  {
+    stepNumber: "04",
+    name: "Secure",
+    summary: "Controls, Auditing & Hardening",
+    details:
+      "Integrate programmatic security guards, state machine transition enforcement (django-fsm), authentication, authorization, session controls, and vulnerability remediation.",
+    iconName: "ShieldCheck",
+  },
+  {
+    stepNumber: "05",
+    name: "Deploy",
+    summary: "Production Release & Pipeline Operations",
+    details:
+      "Deploy applications to controlled production environments utilizing Nginx reverse proxies, SSL/TLS encryption, DNS management, and server hardening controls.",
+    iconName: "Server",
+  },
+  {
+    stepNumber: "06",
+    name: "Support",
+    summary: "Monitoring, Scalability & Continuous Defense",
+    details:
+      "Continuously monitor infrastructure, conduct periodic security audits, maintain system uptime, analyze operational logs, and scale features securely as organizations grow.",
+    iconName: "Activity",
+  },
+];
+
+// ─── Why Security + Systems Differentiator Data ──────────────────────
+
+export const whySecurityFlow = [
+  { step: "01", title: "HOW THE SYSTEM WAS BUILT", desc: "Understanding source code, frameworks, and database structures." },
+  { step: "02", title: "HOW COMPONENTS CONNECT", desc: "Mapping API boundaries, network protocols, and service integrations." },
+  { step: "03", title: "WHERE TRUST EXISTS", desc: "Identifying implicit assumptions, session boundaries, and privilege models." },
+  { step: "04", title: "WHERE CONTROLS CAN FAIL", desc: "Pinpointing state bypasses, governance loopholes, and unvalidated inputs." },
+  { step: "05", title: "WHAT THE BUSINESS RISK IS", desc: "Quantifying financial loss, data compromise, and operational impact." },
+  { step: "06", title: "HOW THE SYSTEM CAN BE IMPROVED", desc: "Engineering programmatic guards, immutability, and defense-in-depth." },
+] as const;
+
+// ─── SYSTEM 03: Featured Case Studies (Evidence-Driven) ────────────────
+
+export const caseStudiesData: CaseStudyData[] = [
+  {
+    id: "sgss-portal",
+    title: "SGSS Medical Fund Portal",
+    category: "Security & Systems Engineering",
+    statusLabel: "Delivered",
+    problem:
+      "A community medical fund needed a secure, transparent digital platform to manage member contributions, claims processing, and committee governance — replacing manual paper workflows vulnerable to fraud, lost records, and self-approval accountability gaps.",
+    role: "Lead Systems Architect & Security Engineer",
+    analysis:
+      "Analyzed claims lifecycle vulnerabilities. Identified high-risk vectors: self-approval of claims by adjudicators, out-of-order state jumps (e.g. Draft directly to Paid), untracked financial payouts, and lack of tamper-proof audit trails.",
+    approach:
+      "Modeled Mode-Based Access Control (MBAC) to separate operational contexts (Member, Committee, Admin, System). Designed a deterministic claims lifecycle state machine and append-only audit trail.",
+    architecture:
+      "Django REST Framework backend connected to PostgreSQL, serving a React TypeScript single-page application. Implemented django-fsm for rigid state transitions and custom permission classes for context isolation.",
+    security:
+      "Programmatic governance guards block self-approval on claims. Built an append-only GovernanceAuditLog table capturing acting user, timestamp, state delta, and context. CSRF token protection and role-based serializers.",
+    stackUsed: ["Django", "DRF", "React", "TypeScript", "PostgreSQL", "django-fsm", "RBAC", "Nginx"],
+    outcome:
+      "Deployed to live production serving active community members. Programmatically eliminated self-approval fraud opportunities. 100% of financial and administrative state transitions recorded in immutable audit logs.",
+    evidenceText: "Deployed live production system. Full technical security writeup published in portfolio.",
+    imageUrl: projectImg5,
+    url: "https://sirigurusinghsabha.vercel.app/",
+    github: "https://github.com/Jabrahamjohn/sikh-temple-website",
+    writeupSlug: "sgss-medical-fund-security",
+  },
+  {
+    id: "bada-language-institute",
+    title: "Bada Language Institute Digital Platform",
+    category: "Software Engineering / LMS & Digital Operations",
+    statusLabel: "Delivered",
+    problem:
+      "An international language institute lacked a centralized digital infrastructure for student onboarding, course information dissemination, application processing, and institutional branding.",
+    role: "Technology Lead & Principal Developer",
+    analysis:
+      "Evaluated student journey bottlenecks, application form conversion rates, cross-device responsiveness, and content management workflows.",
+    approach:
+      "Architected a responsive learning institute portal and management platform optimizing admissions pipelines and student communication channels.",
+    architecture:
+      "Designed modern responsive layout with Wix Studio architecture, integrated admissions forms, event calendars, and multi-language support assets.",
+    security:
+      "SSL/TLS security enforcement, form validation, spam protection, and role-based administrative content access.",
+    stackUsed: ["Wix Studio", "Custom CSS", "Form Automation", "Analytics", "SEO"],
+    outcome:
+      "Streamlined student inquiries and enrollment workflows. Established a professional digital presence for international student recruitment.",
+    evidenceText: "Live web application accessible at badaglobal-bli.com.",
+    imageUrl: projectImg7,
+    url: "https://www.badaglobal-bli.com/",
+  },
+  {
+    id: "rotaract-nyali",
+    title: "Rotaract Club of Nyali Platform",
+    category: "Software Engineering / Digital Operations",
+    statusLabel: "Delivered",
+    problem:
+      "A non-profit community service organization needed a centralized portal to showcase community service initiatives, streamline event registration, manage member engagement, and publish public impact reports.",
+    role: "Full-Stack Developer & Operations Consultant",
+    analysis:
+      "Identified friction points in volunteer onboarding, event attendance tracking, and public fundraising transparency.",
+    approach:
+      "Built a modern, responsive web application highlighting community service projects, leadership structures, and event participation features.",
+    architecture:
+      "React TypeScript frontend styled with TailwindCSS, utilizing dynamic motion components for enhanced user engagement.",
+    security:
+      "Secure HTTPS deployment, client-side input validation, and privacy-respecting contact forms.",
+    stackUsed: ["React", "TailwindCSS", "TypeScript", "Framer Motion"],
+    outcome:
+      "Increased volunteer participation visibility, digitized event promotion, and established a centralized information hub for community partners.",
+    evidenceText: "Live non-profit platform accessible at rotaractnyali.org.",
+    imageUrl: projectImg6,
+    url: "https://rotaractnyali.org/",
+  },
+  {
+    id: "transit-flow",
+    title: "Transit Flow Logistics System",
+    category: "Software Engineering / Demonstration Platform",
+    statusLabel: "Delivered",
+    problem:
+      "Demonstrating high-performance frontend architecture, responsive layout engineering, and modern component design for supply chain and logistics operations.",
+    role: "Frontend Engineer",
+    analysis:
+      "Analyzed mobile responsiveness benchmarks, asset loading performance, and UI layout hierarchy for complex enterprise dashboards.",
+    approach:
+      "Engineered a modular React UI codebase demonstrating responsive UI patterns, micro-interactions, and accessible styling.",
+    architecture:
+      "React with TailwindCSS and custom asset compression pipelines for sub-second page loads.",
+    security:
+      "Client-side route guards, secure asset delivery, and validated user input fields.",
+    stackUsed: ["React", "TailwindCSS", "JavaScript", "Figma"],
+    outcome:
+      "Successfully demonstrated frontend software engineering capabilities with responsive design benchmarks.",
+    evidenceText: "Live application deployed on Netlify.",
+    imageUrl: projectImg1,
+    url: "https://transit-flow-logistics.netlify.app",
+  },
+];
+
+// ─── SYSTEM 04: Security Practice Capabilities ───────────────────────
+
+export const securityPracticeData: SecurityCapabilityGroup[] = [
+  {
+    title: "Security Analysis & Assessment",
+    items: [
+      "Vulnerability Assessment & Penetration Testing",
+      "Network Security Architecture & Auditing",
+      "Access Control & IAM Governance (MBAC / RBAC)",
+      "Compliance-Aware Systems Design",
+      "Incident Analysis & Threat Identification",
+      "Security Controls Verification",
+      "Secure Software Development Lifecycle (SSDLC)",
+      "Risk Mitigation & Threat Modeling",
     ],
   },
   {
-    title: "Systems & Infrastructure",
-    skills: [
-      "Linux Administration",
-      "Networking & DNS",
-      "Nginx",
-      "Cloud Infrastructure",
-      "Deployment & CI/CD",
-      "Cloudflare",
-      "Server Hardening",
-      "DevSecOps",
-    ],
-  },
-  {
-    title: "Development",
-    skills: [
-      "Python (Django / DRF)",
-      "React & TypeScript",
-      "SQL (PostgreSQL / MySQL)",
-      "REST API Design",
-      "Git / GitHub",
-      "HTML / CSS / JavaScript",
+    title: "Security Engineering & Systems Hardening",
+    items: [
+      "Secure Application Architecture (Django / React)",
+      "Authentication & Session Hardening",
+      "Programmatic State Machine Transition Enforcement",
+      "Immutable Governance & Transaction Audit Logging",
+      "Linux Server Administration & Hardening",
+      "Nginx Reverse Proxy & Firewall Configuration",
+      "Intune Autopilot & Endpoint Identity Management",
+      "Public Key Infrastructure (PKI) & TLS Encryption",
     ],
   },
 ];
 
-// ─── Projects ───────────────────────────────────────────────
+// ─── SYSTEM 04: Security Lab Journal Entries ─────────────────────────
+
+export const labJournalData: LabJournalEntry[] = [
+  {
+    id: "lab-01",
+    title: "Network Reconnaissance & Vulnerability Assessment",
+    date: "August 2026",
+    category: "Vulnerability Assessment",
+    objective: "Identify open ports, running services, and misconfigurations on a simulated target environment.",
+    environment: "CyberShujaa Practical Lab Network",
+    tools: ["Nmap", "Wireshark", "OpenVAS", "Metasploit"],
+    evidence: "Scan logs, packet capture files (.pcap), and structured risk assessment report.",
+    analysis: "Executed SYN stealth scans to map network topology. Discovered unpatched service versions and insecure cleartext protocol usage.",
+    findings: "Identified outdated service ports vulnerable to remote code execution and unencrypted credentials on HTTP endpoints.",
+    recommendation: "Enforce TLS 1.3 encryption across all internal services, restrict unused ports with firewall rules, and apply security patches.",
+    lessonsLearned: "Automated vulnerability scanners produce false positives — manual verification with Nmap and manual inspection is essential.",
+  },
+  {
+    id: "lab-02",
+    title: "Access Control & State Machine Hardening in Web Applications",
+    date: "July 2026",
+    category: "Application Security",
+    objective: "Prevent privilege escalation and illegal state jumps in multi-role governance workflows.",
+    environment: "Django DRF & PostgreSQL Test Environment",
+    tools: ["Python", "Django", "django-fsm", "Postman", "Burp Suite"],
+    evidence: "Automated Django test suite output and HTTP request logs attempting direct endpoint parameter tampering.",
+    analysis: "Simulated self-approval attacks where a committee user attempts to approve their own claim payout via direct API parameter modification.",
+    findings: "Unprotected API endpoints relying solely on frontend state could be manipulated. Backend state machine guards successfully blocked illegal state jumps.",
+    recommendation: "Implement django-fsm state machine transitions with explicit backend governance guards enforcing context isolation.",
+    lessonsLearned: "Frontend access controls are user experience enhancements, not security boundaries — backend enforcement is mandatory.",
+  },
+  {
+    id: "lab-03",
+    title: "Linux Server Hardening & Nginx Reverse Proxy Configuration",
+    date: "May 2026",
+    category: "Network Security",
+    objective: "Harden Ubuntu Linux server instance and configure secure Nginx reverse proxy with TLS/SSL encryption.",
+    environment: "Linux VM (Ubuntu Server) / Nginx / Cloudflare",
+    tools: ["UFW Firewall", "Nginx", "Certbot", "OpenSSH"],
+    evidence: "SSLLabs A+ rating verification and hardened sshd_config file.",
+    analysis: "Configured UFW firewall rules permitting only 80, 443, and non-standard SSH ports. Disabled SSH root login and password authentication in favor of ED25519 SSH keys.",
+    findings: "Default Linux server deployments expose vulnerable default ports and weak SSH cipher suites.",
+    recommendation: "Apply baseline security benchmarks (CIS Level 1), restrict SSH to key-based auth, and implement rate limiting on web servers.",
+    lessonsLearned: "Default configurations favor compatibility over security. Hardening must be applied immediately upon provisioning.",
+  },
+];
+
+// ─── SYSTEM 05: AJNETWORKS Bridge Data ───────────────────────────────
+
+export const ajnetworksData = {
+  companyName: "AJNETWORKS",
+  tagline: "Technology Consulting & Engineering Delivery",
+  description:
+    "AJNETWORKS is Abraham John's technology practice for helping organizations turn complex business problems into secure, scalable digital systems.",
+  methodology: ["Discover", "Architect", "Build", "Secure", "Deploy", "Support"],
+  services: [
+    "Systems Architecture & Engineering",
+    "Cybersecurity Assessment & Auditing",
+    "Full-Stack Web Application Development",
+    "Cloud Infrastructure & Server Hardening",
+    "Digital Operations & Process Automation",
+  ],
+  url: "https://ajnetworks.org",
+};
+
+// ─── FOUNDER TIMELINE DATA ───────────────────────────────────────────
+
+export const founderTimelineData: TimelineItem[] = [
+  {
+    year: "2021",
+    title: "Founded AJNETWORKS",
+    organization: "AJNETWORKS",
+    description: "Established technology consulting practice focusing on systems architecture, web development, and digital operations for local organizations.",
+  },
+  {
+    year: "2023",
+    title: "Systems Engineering & Health IT Security",
+    organization: "Ministry of Health Virtual Academy / UoN",
+    description: "Developed expertise in health information systems security management, data privacy compliance, and infrastructure hardening.",
+  },
+  {
+    year: "2024",
+    title: "Software Engineering Specialization & IT Attachment",
+    organization: "ALX / Holberton School & SGS Kenya",
+    description: "Graduated 12-month intensive ALX Software Engineering program (Back-end). Served as Volunteer Peer-Reviewer (Score: 106.16%). Executed IT attachment at SGS Kenya.",
+  },
+  {
+    year: "2024–Present",
+    title: "Institutional Technology Leadership",
+    organization: "Bada Language Institute / Community Projects",
+    description: "Led digital platform development for Bada Language Institute and community non-profit portals, managing end-to-end engineering pipelines.",
+  },
+  {
+    year: "2026",
+    title: "Consulting-Led Practice & Security Analyst Focus",
+    organization: "AJNETWORKS & CyberShujaa",
+    description: "Advancing cybersecurity specialization through CyberShujaa 30 Days to Hire Challenge while delivering secure systems architecture via AJNETWORKS.",
+  },
+];
+
+// ─── Legacy Projects Data (Kept for compatibility) ───────────────────
 
 export const projectsData: ProjectData[] = [
   {
@@ -195,6 +455,49 @@ export const projectsData: ProjectData[] = [
     imageUrl: projectImg4,
     url: "https://foodex-restaurant.netlify.app",
     compressedImg: compressedImg4,
+  },
+];
+
+// ─── Skills (Grouped) ──────────────────────────────────────
+
+export const skillCategories: SkillCategory[] = [
+  {
+    title: "Security & Analysis",
+    skills: [
+      "Security Analysis",
+      "Network Security",
+      "Vulnerability Assessment",
+      "Security Auditing",
+      "Access Control & IAM",
+      "Authentication & Authorization",
+      "Incident Response",
+      "Compliance-Aware Design",
+      "Secure Systems Architecture",
+    ],
+  },
+  {
+    title: "Systems & Infrastructure",
+    skills: [
+      "Linux Administration",
+      "Networking & DNS",
+      "Nginx",
+      "Cloud Infrastructure",
+      "Deployment & CI/CD",
+      "Cloudflare",
+      "Server Hardening",
+      "DevSecOps",
+    ],
+  },
+  {
+    title: "Development",
+    skills: [
+      "Python (Django / DRF)",
+      "React & TypeScript",
+      "SQL (PostgreSQL / MySQL)",
+      "REST API Design",
+      "Git / GitHub",
+      "HTML / CSS / JavaScript",
+    ],
   },
 ];
 
@@ -354,8 +657,6 @@ export const educationData: EducationData[] = [
     degree: "Software Engineering",
     status: "Completed",
   },
-  // CONTENT_REQUIRED: Add verified education here.
-  // Example: BSc Mathematics & Computer Science — TUM
 ];
 
 // ─── Security Labs ──────────────────────────────────────────

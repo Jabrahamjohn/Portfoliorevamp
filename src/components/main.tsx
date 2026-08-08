@@ -3,17 +3,21 @@ import Logo from "./Logo";
 import NavLinks from "./NavLinks";
 import Hero from "./Hero";
 import HorizontalLine from "./HorizontalLine";
-import AboutMe from "./AboutMe";
+import FounderAbout from "./FounderAbout";
+import HowIThink from "./HowIThink";
+import WhySecuritySystems from "./WhySecuritySystems";
+import CaseStudies from "./CaseStudies";
+import SecurityPractice from "./SecurityPractice";
+import LabJournal from "./LabJournal";
+import Writeups from "./Writeups";
+import AJNetworksBridge from "./AJNetworksBridge";
+import FounderTimeline from "./FounderTimeline";
 import Title from "./Title";
-import Projects from "./Projects";
 import SingleProject from "./SingleProject";
-import Skills from "./Skills";
 import ContactMe from "./ContactMe";
 import Footer from "./Footer";
 import ThemeSwitcher from "./ThemeSwitcher";
 import Certifications from "./Certifications";
-import SecurityLabs from "./SecurityLabs";
-import Writeups from "./Writeups";
 
 export {
   Navbar,
@@ -21,15 +25,19 @@ export {
   NavLinks,
   Hero,
   HorizontalLine,
-  AboutMe,
+  FounderAbout,
+  HowIThink,
+  WhySecuritySystems,
+  CaseStudies,
+  SecurityPractice,
+  LabJournal,
+  Writeups,
+  AJNetworksBridge,
+  FounderTimeline,
   Title,
-  Projects,
   SingleProject,
-  Skills,
   ContactMe,
   Footer,
   ThemeSwitcher,
   Certifications,
-  SecurityLabs,
-  Writeups,
 };

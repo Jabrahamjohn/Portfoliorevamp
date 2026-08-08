@@ -4,6 +4,8 @@ import {
   FaGithub,
   FaLinkedin,
   FaShieldHalved,
+  FaBriefcase,
+  FaDiagramProject,
 } from "react-icons/fa6";
 import userImage from "../assets/aj.jpg";
 import userImageCompressed from "../assets/compressed/aj.jpg";
@@ -20,18 +22,19 @@ const Hero = () => {
   return (
     <div
       ref={ref}
-      className="scroll-mt-40 pt-40 h-fit relative grid place-items-center"
+      className="scroll-mt-40 pt-36 pb-12 h-fit relative grid place-items-center"
       id="#"
     >
-      <section className="absolute left-1/2 right-1/2 -translate-x-1/2 w-full rounded-full m-auto blur-[180px] bg-gradient-to-r from-slate-400 to-cyan-500/60 h-full dark:from-slate-700 dark:to-cyan-600/40 lg:w-3/5"></section>
-      <section className="w-[90%] m-auto grid place-items-center gap-8 relative sm:w-3/4 lg:w-1/2">
+      {/* Background Radial Glow */}
+      <section className="absolute left-1/2 right-1/2 -translate-x-1/2 w-full rounded-full m-auto blur-[180px] bg-gradient-to-r from-slate-400 via-cyan-500/50 to-emerald-500/40 h-full dark:from-slate-800 dark:via-cyan-600/30 dark:to-emerald-600/20 lg:w-3/5 pointer-events-none"></section>
+
+      <section className="w-[92%] sm:w-4/5 lg:w-3/5 max-w-4xl m-auto grid place-items-center gap-7 relative">
+        {/* Profile Avatar */}
         <motion.div
-          initial={{ scale: 0.2 }}
-          animate={{ scale: 1 }}
-          transition={{
-            duration: 0.3,
-          }}
-          className="w-32 h-32 rounded-full bg-white flex justify-center items-center shadow-2xl shadow-black/70 dark:bg-gray-950/70 dark:shadow-black ring-2 ring-cyan-500/20 dark:ring-cyan-400/30"
+          initial={{ scale: 0.5, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.3 }}
+          className="w-36 h-36 rounded-full bg-white flex justify-center items-center shadow-2xl shadow-black/60 dark:bg-gray-950/80 dark:shadow-black ring-4 ring-cyan-500/20 dark:ring-cyan-400/30"
         >
           <LazyLoadImage
             placeholderSrc={userImageCompressed}
@@ -46,68 +49,87 @@ const Hero = () => {
               },
             }}
             src={userImage}
-            alt="Abraham John — Security Analyst"
+            alt="Abraham John — Founder, Technology Architect & Security Analyst"
             className="w-[93%] h-[93%] rounded-full object-cover"
           />
         </motion.div>
 
+        {/* Narrative & Title */}
         <motion.div
-          initial={{ y: 1000, opacity: 0 }}
+          initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{
-            duration: 0.3,
-          }}
-          className="mt-2 flex flex-col gap-10 items-center"
+          transition={{ duration: 0.4 }}
+          className="flex flex-col gap-6 items-center text-center"
         >
-          <div className="text-center">
-            <h1 className="text-3xl font-bold mb-3 dark:text-white sm:text-4xl">
+          <div>
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/20 mb-4">
+              <FaBriefcase /> Principal Consultant — AJNETWORKS
+            </span>
+
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight leading-tight">
               Abraham John
             </h1>
-            <p className="text-lg font-medium text-cyan-700 dark:text-cyan-400 mb-5 flex items-center justify-center gap-2">
-              <FaShieldHalved className="text-base" />
-              Security Analyst | Cybersecurity Specialist
-            </p>
-            <p className="text-center text-lg px-5 dark:text-white/80 dark:font-[200] sm:px-10 max-w-2xl">
-              Security-focused engineer who builds, analyzes, and secures
-              real-world digital systems. I combine software engineering and
-              systems architecture with cybersecurity to identify threats,
-              implement controls, and ensure governance.
+
+            <p className="mt-2 text-base sm:text-lg font-bold text-cyan-800 dark:text-cyan-300 flex items-center justify-center gap-2">
+              <FaShieldHalved /> Founder, Technology Architect &amp; Security Analyst
             </p>
           </div>
-          <aside className="flex flex-col gap-4 items-center sm:flex-row sm:flex-wrap sm:justify-center">
+
+          <p className="text-base sm:text-lg dark:text-white/80 dark:font-[200] max-w-2xl leading-relaxed text-gray-700">
+            A technology founder and systems-oriented practitioner who understands security in the context of real software, infrastructure, and business operations.
+          </p>
+
+          {/* Capabilities Flow Pill */}
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-gray-600 dark:text-gray-400">
+            <span className="px-3 py-1 bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-lg">Understand</span>
+            <span>→</span>
+            <span className="px-3 py-1 bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-lg">Architect</span>
+            <span>→</span>
+            <span className="px-3 py-1 bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-lg">Build</span>
+            <span>→</span>
+            <span className="px-3 py-1 bg-white dark:bg-white/5 border border-cyan-500/30 text-cyan-700 dark:text-cyan-400 rounded-lg font-semibold">Secure</span>
+            <span>→</span>
+            <span className="px-3 py-1 bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-lg">Deploy</span>
+            <span>→</span>
+            <span className="px-3 py-1 bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-lg">Operate</span>
+          </div>
+
+          {/* CTAs */}
+          <aside className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 mt-2">
             <a
-              className="group bg-cyan-700 rounded-full w-fit flex items-center gap-3 py-[10px] px-6 text-white hover:bg-cyan-800 hover:scale-105 transition shadow-xl shadow-black/20 active:scale-100 dark:bg-cyan-600 dark:hover:bg-cyan-700"
-              href="#projects"
+              className="group bg-cyan-700 rounded-full flex items-center gap-3 py-3 px-6 text-sm font-semibold text-white hover:bg-cyan-800 hover:scale-105 transition shadow-lg shadow-cyan-700/20 active:scale-100 dark:bg-cyan-600 dark:hover:bg-cyan-500"
+              href="#case-studies"
               onClick={() => {
-                setActiveSection("Projects");
+                setActiveSection("Case Studies");
                 setTimeOfLastClick(Date.now());
               }}
             >
-              <FaShieldHalved className="text-sm" />
-              View Projects
+              <FaDiagramProject /> View Case Studies
             </a>
+
             <a
-              className="group bg-gray-950 rounded-full w-fit flex items-center gap-4 py-[10px] px-6 text-gray-50 hover:scale-105 transition shadow-xl shadow-black/20 active:scale-100 dark:bg-white/10 dark:hover:bg-white/15"
+              className="group bg-gray-950 rounded-full flex items-center gap-3 py-3 px-6 text-sm font-semibold text-gray-50 hover:scale-105 transition shadow-lg shadow-black/20 active:scale-100 dark:bg-white/10 dark:hover:bg-white/15"
               href="#contact"
               onClick={() => {
                 setActiveSection("Contact");
                 setTimeOfLastClick(Date.now());
               }}
             >
-              Contact me
+              Get in Touch
               <FaArrowRightLong className="text-white/50 group-hover:translate-x-1 transition" />
             </a>
+
             <a
-              className="group bg-white rounded-full w-fit flex items-center gap-3 py-[10px] px-6 font-semibold text-gray-900 hover:scale-105 transition shadow-xl shadow-black/20 active:scale-100 dark:bg-white/10 dark:text-white dark:font-[400] dark:hover:bg-white/15"
+              className="group bg-white rounded-full flex items-center gap-2 py-3 px-5 text-sm font-semibold text-gray-900 hover:scale-105 transition shadow-lg shadow-black/10 active:scale-100 dark:bg-white/10 dark:text-white dark:hover:bg-white/15 border border-black/5 dark:border-white/10"
               href="Abraham John Resume_CV.pdf"
               download="Abraham John Resume_CV.pdf"
             >
-              Download CV{" "}
-              <FaDownload className="text-gray-500 text-sm dark:text-gray-400" />
+              Download CV <FaDownload className="text-gray-500 text-xs dark:text-gray-400" />
             </a>
-            <div className="flex gap-4 mt-2 sm:mt-0">
+
+            <div className="flex items-center gap-3">
               <a
-                className="bg-white rounded-full w-10 h-10 grid place-items-center text-gray-900 text-lg hover:scale-110 transition shadow-xl shadow-black/20 active:scale-105 dark:bg-white/10 dark:text-white/70 dark:hover:bg-white/15"
+                className="bg-white rounded-full w-10 h-10 grid place-items-center text-gray-900 text-base hover:scale-110 transition shadow-md dark:bg-white/10 dark:text-white/70 dark:hover:bg-white/15 border border-black/5 dark:border-white/10"
                 href="https://www.linkedin.com/in/Jabrahamjohns"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -116,7 +138,7 @@ const Hero = () => {
                 <FaLinkedin />
               </a>
               <a
-                className="bg-white rounded-full w-10 h-10 grid place-items-center text-gray-900 text-lg hover:scale-110 transition shadow-xl shadow-black/20 active:scale-105 dark:bg-white/10 dark:text-white/70 dark:hover:bg-white/15"
+                className="bg-white rounded-full w-10 h-10 grid place-items-center text-gray-900 text-base hover:scale-110 transition shadow-md dark:bg-white/10 dark:text-white/70 dark:hover:bg-white/15 border border-black/5 dark:border-white/10"
                 href="https://www.github.com/Jabrahamjohn"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -131,4 +153,5 @@ const Hero = () => {
     </div>
   );
 };
+
 export default Hero;
