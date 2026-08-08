@@ -42,14 +42,13 @@ export type CertificationCategory =
   | "All"
   | "Cybersecurity & Software"
   | "Networking & Systems"
-  | "Professional & Experience"
-  | "Academic Qualifications";
+  | "Professional & Experience";
 
 export type CertificationData = {
   id: string;
   title: string;
   issuer: string;
-  category: "Cybersecurity & Software" | "Networking & Systems" | "Professional & Experience" | "Academic Qualifications";
+  category: "Cybersecurity & Software" | "Networking & Systems" | "Professional & Experience";
   status: "Completed" | "In Progress" | "Currently Participating" | "Verified";
   year?: string;
   pdfUrl?: string;

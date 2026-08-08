@@ -23,7 +23,6 @@ const categories: CertificationCategory[] = [
   "Cybersecurity & Software",
   "Networking & Systems",
   "Professional & Experience",
-  "Academic Qualifications",
 ];
 
 const Certifications = () => {

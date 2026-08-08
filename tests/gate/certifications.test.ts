@@ -9,7 +9,6 @@ describe("Gate Tests: Certifications Data Integrity", () => {
     "Cybersecurity & Software",
     "Networking & Systems",
     "Professional & Experience",
-    "Academic Qualifications",
   ]);
 
   it("should contain non-empty certificationsData array", () => {
