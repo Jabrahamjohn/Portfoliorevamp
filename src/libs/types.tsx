@@ -38,12 +38,26 @@ export type SkillCategory = {
   skills: readonly string[];
 };
 
+export type CertificationCategory =
+  | "All"
+  | "Cybersecurity & Software"
+  | "Networking & Systems"
+  | "Professional & Experience"
+  | "Academic Qualifications";
+
 export type CertificationData = {
+  id: string;
   title: string;
   issuer: string;
-  status: "Completed" | "In Progress" | "Currently Participating";
+  category: "Cybersecurity & Software" | "Networking & Systems" | "Professional & Experience" | "Academic Qualifications";
+  status: "Completed" | "In Progress" | "Currently Participating" | "Verified";
   year?: string;
+  pdfUrl?: string;
+  previewImgUrl?: string;
   credentialUrl?: string;
+  certNumber?: string;
+  distinction?: string;
+  details?: string;
 };
 
 export type EducationData = {
