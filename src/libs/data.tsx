@@ -98,12 +98,36 @@ export const methodologyData: MethodologyStage[] = [
 // ─── Why Security + Systems Differentiator Data ──────────────────────
 
 export const whySecurityFlow = [
-  { step: "01", title: "HOW THE SYSTEM WAS BUILT", desc: "Understanding source code, frameworks, and database structures." },
-  { step: "02", title: "HOW COMPONENTS CONNECT", desc: "Mapping API boundaries, network protocols, and service integrations." },
-  { step: "03", title: "WHERE TRUST EXISTS", desc: "Identifying implicit assumptions, session boundaries, and privilege models." },
-  { step: "04", title: "WHERE CONTROLS CAN FAIL", desc: "Pinpointing state bypasses, governance loopholes, and unvalidated inputs." },
-  { step: "05", title: "WHAT THE BUSINESS RISK IS", desc: "Quantifying financial loss, data compromise, and operational impact." },
-  { step: "06", title: "HOW THE SYSTEM CAN BE IMPROVED", desc: "Engineering programmatic guards, immutability, and defense-in-depth." },
+  {
+    step: "01",
+    title: "HOW THE SYSTEM WAS BUILT",
+    desc: "Understanding source code, frameworks, and database structures.",
+  },
+  {
+    step: "02",
+    title: "HOW COMPONENTS CONNECT",
+    desc: "Mapping API boundaries, network protocols, and service integrations.",
+  },
+  {
+    step: "03",
+    title: "WHERE TRUST EXISTS",
+    desc: "Identifying implicit assumptions, session boundaries, and privilege models.",
+  },
+  {
+    step: "04",
+    title: "WHERE CONTROLS CAN FAIL",
+    desc: "Pinpointing state bypasses, governance loopholes, and unvalidated inputs.",
+  },
+  {
+    step: "05",
+    title: "WHAT THE BUSINESS RISK IS",
+    desc: "Quantifying financial loss, data compromise, and operational impact.",
+  },
+  {
+    step: "06",
+    title: "HOW THE SYSTEM CAN BE IMPROVED",
+    desc: "Engineering programmatic guards, immutability, and defense-in-depth.",
+  },
 ] as const;
 
 // ─── SYSTEM 03: Featured Case Studies (Evidence-Driven) ────────────────
@@ -125,10 +149,20 @@ export const caseStudiesData: CaseStudyData[] = [
       "Django REST Framework backend connected to PostgreSQL, serving a React TypeScript single-page application. Implemented django-fsm for rigid state transitions and custom permission classes for context isolation.",
     security:
       "Programmatic governance guards block self-approval on claims. Built an append-only GovernanceAuditLog table capturing acting user, timestamp, state delta, and context. CSRF token protection and role-based serializers.",
-    stackUsed: ["Django", "DRF", "React", "TypeScript", "PostgreSQL", "django-fsm", "RBAC", "Nginx"],
+    stackUsed: [
+      "Django",
+      "DRF",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "django-fsm",
+      "RBAC",
+      "Nginx",
+    ],
     outcome:
       "Deployed to live production serving active community members. Programmatically eliminated self-approval fraud opportunities. 100% of financial and administrative state transitions recorded in immutable audit logs.",
-    evidenceText: "Deployed live production system. Full technical security writeup published in portfolio.",
+    evidenceText:
+      "Deployed live production system. Full technical security writeup published in portfolio.",
     imageUrl: projectImg5,
     url: "https://sirigurusinghsabha.vercel.app/",
     github: "https://github.com/Jabrahamjohn/sikh-temple-website",
@@ -150,7 +184,13 @@ export const caseStudiesData: CaseStudyData[] = [
       "Designed modern responsive layout with Wix Studio architecture, integrated admissions forms, event calendars, and multi-language support assets.",
     security:
       "SSL/TLS security enforcement, form validation, spam protection, and role-based administrative content access.",
-    stackUsed: ["Wix Studio", "Custom CSS", "Form Automation", "Analytics", "SEO"],
+    stackUsed: [
+      "Wix Studio",
+      "Custom CSS",
+      "Form Automation",
+      "Analytics",
+      "SEO",
+    ],
     outcome:
       "Streamlined student inquiries and enrollment workflows. Established a professional digital presence for international student recruitment.",
     evidenceText: "Live web application accessible at badaglobal-bli.com.",
@@ -244,42 +284,59 @@ export const labJournalData: LabJournalEntry[] = [
     title: "Network Reconnaissance & Vulnerability Assessment",
     date: "August 2026",
     category: "Vulnerability Assessment",
-    objective: "Identify open ports, running services, and misconfigurations on a simulated target environment.",
+    objective:
+      "Identify open ports, running services, and misconfigurations on a simulated target environment.",
     environment: "CyberShujaa Practical Lab Network",
     tools: ["Nmap", "Wireshark", "OpenVAS", "Metasploit"],
-    evidence: "Scan logs, packet capture files (.pcap), and structured risk assessment report.",
-    analysis: "Executed SYN stealth scans to map network topology. Discovered unpatched service versions and insecure cleartext protocol usage.",
-    findings: "Identified outdated service ports vulnerable to remote code execution and unencrypted credentials on HTTP endpoints.",
-    recommendation: "Enforce TLS 1.3 encryption across all internal services, restrict unused ports with firewall rules, and apply security patches.",
-    lessonsLearned: "Automated vulnerability scanners produce false positives — manual verification with Nmap and manual inspection is essential.",
+    evidence:
+      "Scan logs, packet capture files (.pcap), and structured risk assessment report.",
+    analysis:
+      "Executed SYN stealth scans to map network topology. Discovered unpatched service versions and insecure cleartext protocol usage.",
+    findings:
+      "Identified outdated service ports vulnerable to remote code execution and unencrypted credentials on HTTP endpoints.",
+    recommendation:
+      "Enforce TLS 1.3 encryption across all internal services, restrict unused ports with firewall rules, and apply security patches.",
+    lessonsLearned:
+      "Automated vulnerability scanners produce false positives — manual verification with Nmap and manual inspection is essential.",
   },
   {
     id: "lab-02",
     title: "Access Control & State Machine Hardening in Web Applications",
     date: "July 2026",
     category: "Application Security",
-    objective: "Prevent privilege escalation and illegal state jumps in multi-role governance workflows.",
+    objective:
+      "Prevent privilege escalation and illegal state jumps in multi-role governance workflows.",
     environment: "Django DRF & PostgreSQL Test Environment",
     tools: ["Python", "Django", "django-fsm", "Postman", "Burp Suite"],
-    evidence: "Automated Django test suite output and HTTP request logs attempting direct endpoint parameter tampering.",
-    analysis: "Simulated self-approval attacks where a committee user attempts to approve their own claim payout via direct API parameter modification.",
-    findings: "Unprotected API endpoints relying solely on frontend state could be manipulated. Backend state machine guards successfully blocked illegal state jumps.",
-    recommendation: "Implement django-fsm state machine transitions with explicit backend governance guards enforcing context isolation.",
-    lessonsLearned: "Frontend access controls are user experience enhancements, not security boundaries — backend enforcement is mandatory.",
+    evidence:
+      "Automated Django test suite output and HTTP request logs attempting direct endpoint parameter tampering.",
+    analysis:
+      "Simulated self-approval attacks where a committee user attempts to approve their own claim payout via direct API parameter modification.",
+    findings:
+      "Unprotected API endpoints relying solely on frontend state could be manipulated. Backend state machine guards successfully blocked illegal state jumps.",
+    recommendation:
+      "Implement django-fsm state machine transitions with explicit backend governance guards enforcing context isolation.",
+    lessonsLearned:
+      "Frontend access controls are user experience enhancements, not security boundaries — backend enforcement is mandatory.",
   },
   {
     id: "lab-03",
     title: "Linux Server Hardening & Nginx Reverse Proxy Configuration",
     date: "May 2026",
     category: "Network Security",
-    objective: "Harden Ubuntu Linux server instance and configure secure Nginx reverse proxy with TLS/SSL encryption.",
+    objective:
+      "Harden Ubuntu Linux server instance and configure secure Nginx reverse proxy with TLS/SSL encryption.",
     environment: "Linux VM (Ubuntu Server) / Nginx / Cloudflare",
     tools: ["UFW Firewall", "Nginx", "Certbot", "OpenSSH"],
     evidence: "SSLLabs A+ rating verification and hardened sshd_config file.",
-    analysis: "Configured UFW firewall rules permitting only 80, 443, and non-standard SSH ports. Disabled SSH root login and password authentication in favor of ED25519 SSH keys.",
-    findings: "Default Linux server deployments expose vulnerable default ports and weak SSH cipher suites.",
-    recommendation: "Apply baseline security benchmarks (CIS Level 1), restrict SSH to key-based auth, and implement rate limiting on web servers.",
-    lessonsLearned: "Default configurations favor compatibility over security. Hardening must be applied immediately upon provisioning.",
+    analysis:
+      "Configured UFW firewall rules permitting only 80, 443, and non-standard SSH ports. Disabled SSH root login and password authentication in favor of ED25519 SSH keys.",
+    findings:
+      "Default Linux server deployments expose vulnerable default ports and weak SSH cipher suites.",
+    recommendation:
+      "Apply baseline security benchmarks (CIS Level 1), restrict SSH to key-based auth, and implement rate limiting on web servers.",
+    lessonsLearned:
+      "Default configurations favor compatibility over security. Hardening must be applied immediately upon provisioning.",
   },
 ];
 
@@ -290,7 +347,14 @@ export const ajnetworksData = {
   tagline: "Technology Consulting & Engineering Delivery",
   description:
     "AJNETWORKS is Abraham John's technology practice for helping organizations turn complex business problems into secure, scalable digital systems.",
-  methodology: ["Discover", "Architect", "Build", "Secure", "Deploy", "Support"],
+  methodology: [
+    "Discover",
+    "Architect",
+    "Build",
+    "Secure",
+    "Deploy",
+    "Support",
+  ],
   services: [
     "Systems Architecture & Engineering",
     "Cybersecurity Assessment & Auditing",
@@ -308,31 +372,36 @@ export const founderTimelineData: TimelineItem[] = [
     year: "2021",
     title: "Founded AJNETWORKS",
     organization: "AJNETWORKS",
-    description: "Established technology consulting practice focusing on systems architecture, web development, and digital operations for local organizations.",
+    description:
+      "Established technology consulting practice focusing on systems architecture, web development, and digital operations for local organizations.",
   },
   {
     year: "2023",
     title: "Systems Engineering & Health IT Security",
     organization: "Ministry of Health Virtual Academy / UoN",
-    description: "Developed expertise in health information systems security management, data privacy compliance, and infrastructure hardening.",
+    description:
+      "Developed expertise in health information systems security management, data privacy compliance, and infrastructure hardening.",
   },
   {
     year: "2024",
     title: "Software Engineering Specialization & IT Attachment",
     organization: "ALX / Holberton School & SGS Kenya",
-    description: "Graduated 12-month intensive ALX Software Engineering program (Back-end). Served as Volunteer Peer-Reviewer (Score: 106.16%). Executed IT attachment at SGS Kenya.",
+    description:
+      "Graduated 12-month intensive ALX Software Engineering program (Back-end). Served as Volunteer Peer-Reviewer (Score: 106.16%). Executed IT attachment at SGS Kenya.",
   },
   {
     year: "2024–Present",
     title: "Institutional Technology Leadership",
     organization: "Bada Language Institute / Community Projects",
-    description: "Led digital platform development for Bada Language Institute and community non-profit portals, managing end-to-end engineering pipelines.",
+    description:
+      "Led digital platform development for Bada Language Institute and community non-profit portals, managing end-to-end engineering pipelines.",
   },
   {
     year: "2026",
     title: "Consulting-Led Practice & Security Analyst Focus",
     organization: "AJNETWORKS & CyberShujaa",
-    description: "Advancing cybersecurity specialization through CyberShujaa 30 Days to Hire Challenge while delivering secure systems architecture via AJNETWORKS.",
+    description:
+      "Advancing cybersecurity specialization through CyberShujaa 30 Days to Hire Challenge while delivering secure systems architecture via AJNETWORKS.",
   },
 ];
 
@@ -504,6 +573,16 @@ export const skillCategories: SkillCategory[] = [
 // ─── Certifications ─────────────────────────────────────────
 
 export const certificationsData: CertificationData[] = [
+  {
+    id: "ai-social-media",
+    title: "AI Social Media Marketing",
+    issuer: "ALX Africa",
+    date: "August 2026",
+    category: "Professional",
+    pdfUrl: "/certificates/CERTIFICATE-AI-Social-Media-Marketing-Course.pdf",
+    details: "Certificate of Completion for AI Social Media Marketing Course.",
+    verified: true,
+  },
   // ── Cybersecurity & Software ──
   {
     id: "cybershujaa-30days",
@@ -512,7 +591,8 @@ export const certificationsData: CertificationData[] = [
     category: "Cybersecurity & Software",
     status: "Currently Participating",
     year: "2026",
-    details: "Structured cybersecurity career development, practical hands-on security challenges & portfolio building.",
+    details:
+      "Structured cybersecurity career development, practical hands-on security challenges & portfolio building.",
   },
   {
     id: "alx-se-backend",
@@ -523,8 +603,10 @@ export const certificationsData: CertificationData[] = [
     year: "2024",
     credentialUrl: "https://intranet.alxswe.com/certificates/TsF68zxfnL",
     pdfUrl: "/certificates/alx-software-engineering-backend.pdf",
-    previewImgUrl: "/certificates/previews/alx-software-engineering-backend.png",
-    details: "12 Month intensive Software Engineering program specializing in Back-end systems architecture.",
+    previewImgUrl:
+      "/certificates/previews/alx-software-engineering-backend.png",
+    details:
+      "12 Month intensive Software Engineering program specializing in Back-end systems architecture.",
   },
   {
     id: "alx-ai-starter-kit",
@@ -536,7 +618,8 @@ export const certificationsData: CertificationData[] = [
     credentialUrl: "https://savanna.alxafrica.com/certificates/ehERZrSFm7",
     pdfUrl: "/certificates/alx-ai-starter-kit.pdf",
     previewImgUrl: "/certificates/previews/alx-ai-starter-kit.png",
-    details: "Certificate of Achievement for artificial intelligence fundamentals, prompt engineering & practical AI workflows.",
+    details:
+      "Certificate of Achievement for artificial intelligence fundamentals, prompt engineering & practical AI workflows.",
   },
   {
     id: "ec-council-ethical-hacking",
@@ -548,8 +631,10 @@ export const certificationsData: CertificationData[] = [
     certNumber: "CS2024-DN2408221639195486",
     distinction: "With Distinction",
     pdfUrl: "/certificates/cybershujaa-ec-council-ethical-hacking.pdf",
-    previewImgUrl: "/certificates/previews/cybershujaa-ec-council-ethical-hacking.png",
-    details: "Ethical hacking principles, threat identification, network reconnaissance, and vulnerability exploitation.",
+    previewImgUrl:
+      "/certificates/previews/cybershujaa-ec-council-ethical-hacking.png",
+    details:
+      "Ethical hacking principles, threat identification, network reconnaissance, and vulnerability exploitation.",
   },
   {
     id: "moh-his-security",
@@ -560,8 +645,10 @@ export const certificationsData: CertificationData[] = [
     year: "2023",
     certNumber: "Serial 5019634385AJ",
     pdfUrl: "/certificates/moh-health-information-systems-security.pdf",
-    previewImgUrl: "/certificates/previews/moh-health-information-systems-security.png",
-    details: "Healthcare security governance, access management, regulatory compliance, and risk mitigation.",
+    previewImgUrl:
+      "/certificates/previews/moh-health-information-systems-security.png",
+    details:
+      "Healthcare security governance, access management, regulatory compliance, and risk mitigation.",
   },
   {
     id: "cisco-ethical-hacker",
@@ -572,7 +659,8 @@ export const certificationsData: CertificationData[] = [
     year: "2024",
     pdfUrl: "/certificates/cisco-ethical-hacker.pdf",
     previewImgUrl: "/certificates/previews/cisco-ethical-hacker.png",
-    details: "Penetration testing methodologies, vulnerability assessments, exploitation, and security report generation.",
+    details:
+      "Penetration testing methodologies, vulnerability assessments, exploitation, and security report generation.",
   },
 
   // ── Networking & Systems ──
@@ -584,8 +672,10 @@ export const certificationsData: CertificationData[] = [
     status: "Completed",
     year: "2024",
     pdfUrl: "/certificates/cisco-ccnav7-introduction-to-networks.pdf",
-    previewImgUrl: "/certificates/previews/cisco-ccnav7-introduction-to-networks.png",
-    details: "Switching & routing configurations, IPv4/IPv6 subnetting, OSI model protocols, and network troubleshooting.",
+    previewImgUrl:
+      "/certificates/previews/cisco-ccnav7-introduction-to-networks.png",
+    details:
+      "Switching & routing configurations, IPv4/IPv6 subnetting, OSI model protocols, and network troubleshooting.",
   },
   {
     id: "cisco-network-defense",
@@ -596,7 +686,8 @@ export const certificationsData: CertificationData[] = [
     year: "2023",
     pdfUrl: "/certificates/cisco-network-defense.pdf",
     previewImgUrl: "/certificates/previews/cisco-network-defense.png",
-    details: "Network security posture, simulated firewall implementation, identity lifecycle management, and PKI.",
+    details:
+      "Network security posture, simulated firewall implementation, identity lifecycle management, and PKI.",
   },
   {
     id: "ndg-linux-unhatched",
@@ -607,7 +698,8 @@ export const certificationsData: CertificationData[] = [
     year: "2023",
     pdfUrl: "/certificates/ndg-linux-unhatched.pdf",
     previewImgUrl: "/certificates/previews/ndg-linux-unhatched.png",
-    details: "Linux operating system command line interface, user administration, file permissions, and shell utilities.",
+    details:
+      "Linux operating system command line interface, user administration, file permissions, and shell utilities.",
   },
 
   // ── Professional & Experience ──
@@ -618,11 +710,13 @@ export const certificationsData: CertificationData[] = [
     category: "Professional & Experience",
     status: "Verified",
     year: "2022",
-    credentialUrl: "https://www.virtualbadge.io/certificate-validator?credential=cer-d9b296b2-19c7-4741-ae7e-fb996834",
+    credentialUrl:
+      "https://www.virtualbadge.io/certificate-validator?credential=cer-d9b296b2-19c7-4741-ae7e-fb996834",
     certNumber: "cer-d9b296b2-19c7-4741-ae7e-fb996834",
     pdfUrl: "/certificates/alx-virtual-assistant.pdf",
     previewImgUrl: "/certificates/previews/alx-virtual-assistant.png",
-    details: "Administrative workflows, professional communications, client management, and productivity toolsuites.",
+    details:
+      "Administrative workflows, professional communications, client management, and productivity toolsuites.",
   },
   {
     id: "rotary-develop-a-speech",
@@ -634,7 +728,8 @@ export const certificationsData: CertificationData[] = [
     credentialUrl: "https://rotary.org/learn",
     pdfUrl: "/certificates/rotary-develop-a-speech.pdf",
     previewImgUrl: "/certificates/previews/rotary-develop-a-speech.png",
-    details: "Leadership development, speech writing, public speaking, and impactful presentation strategies.",
+    details:
+      "Leadership development, speech writing, public speaking, and impactful presentation strategies.",
   },
   {
     id: "cisco-discovering-entrepreneurship",
@@ -644,8 +739,10 @@ export const certificationsData: CertificationData[] = [
     status: "Completed",
     year: "2023",
     pdfUrl: "/certificates/cisco-discovering-entrepreneurship.pdf",
-    previewImgUrl: "/certificates/previews/cisco-discovering-entrepreneurship.png",
-    details: "Business opportunity research, value proposition design, pitch development, and lean startup frameworks.",
+    previewImgUrl:
+      "/certificates/previews/cisco-discovering-entrepreneurship.png",
+    details:
+      "Business opportunity research, value proposition design, pitch development, and lean startup frameworks.",
   },
 ];
 
@@ -684,67 +781,115 @@ export const labsData: LabData[] = [
 
 // ─── Writeup Data ───────────────────────────────────────────
 
-export const writeupData = {
-  title:
-    "Security Hardening & Governance Controls in the SGSS Medical Fund Portal",
-  date: "August 2026",
-  category: "Application Security & Governance",
-  summary:
-    "A technical writeup examining the security architecture, governance controls, and hardening measures implemented in a production medical fund management system.",
-  sections: [
-    {
-      heading: "Context",
-      content:
-        "The SGSS Medical Fund Portal is a production system built for a community organization to manage medical claims, member contributions, and committee governance. The system replaced manual paper-based workflows that were vulnerable to fraud, accountability gaps, and inconsistent decision-making. It serves real users with real financial transactions, making security a first-order concern rather than an afterthought.",
-    },
-    {
-      heading: "Security Problem",
-      content:
-        "The system handles sensitive financial data (member contributions, claim payouts, fund balances) and governance decisions (committee approvals, member admissions). Key risks identified:\n\n• Unauthorized access to financial operations\n• Self-approval of claims by committee members (governance breach)\n• Inconsistent claim lifecycle transitions bypassing required approvals\n• Lack of accountability for administrative decisions\n• Missing audit trail for financial transactions\n• Context confusion between member and committee operations",
-    },
-    {
-      heading: "Threat / Risk Analysis",
-      content:
-        "The threat model considered:\n\n• Insider threats: Committee members approving their own claims or accessing unauthorized data\n• Privilege escalation: Members accessing committee-level operations through direct URL manipulation\n• State manipulation: Claims bypassing required governance workflow steps\n• Financial integrity: Duplicate payment submissions or unauthorized fund disbursements\n• Audit gaps: Actions taken without traceable accountability",
-    },
-    {
-      heading: "Architecture",
-      content:
-        "The system uses a Django REST Framework backend with a React TypeScript frontend. PostgreSQL handles persistent storage. The architecture enforces security at multiple layers:\n\n• Backend: Django permission classes, django-fsm state machines, custom governance guards\n• API: Token-based authentication, role-based serializers, context-aware viewsets\n• Frontend: Mode-based UI rendering, route guards, context isolation\n• Database: Row-level permission checks, immutable audit log table",
-    },
-    {
-      heading: "Security Controls Implemented",
-      content:
-        "Mode-Based Access Control (MBAC)\nThe system enforces strict context separation between four operational modes: Member, Committee, Admin, and System. Each mode has its own navigation, permitted actions, and API scope. A user operating in Member mode cannot access Committee operations even if they hold committee-level permissions — they must explicitly switch context, creating a clear audit signal.\n\nClaim Lifecycle State Machine (django-fsm)\nAll claims follow a rigid, programmatically enforced lifecycle: Draft → Submitted → Under Review → Approved/Rejected → Paid/Appealed. Transitions are guarded by permission checks and cannot be bypassed. Invalid state transitions (e.g., jumping from Draft to Paid) are structurally impossible.\n\nGovernance Guards\nHard-coded backend protections prevent self-approval (a committee member cannot approve their own claim), enforce quorum requirements for financial decisions, and validate that the adjudicating user has the correct committee role.\n\nImmutable Audit Log (GovernanceAuditLog)\nEvery state change, financial transaction, and governance decision is recorded in an append-only audit log with: timestamp, acting user, action type, previous state, new state, and contextual metadata. This log cannot be modified or deleted through the application.",
-    },
-    {
-      heading: "Access Control Deep Dive",
-      content:
-        "Roles and permissions are handled through Django's permission framework extended with custom committee-specific permissions:\n\n• Members: Can submit claims, view own contribution history, download statements\n• Committee Members: Can review claims, vote on approvals, view fund summaries\n• Treasurer: Additional permissions for payment processing and financial reconciliation\n• Admin: System configuration, user management, audit log access\n\nEach API endpoint validates both the user's role AND their current operating context (mode). Route-level guards on the frontend prevent direct URL access to unauthorized sections, but all enforcement is duplicated on the backend — the frontend is treated as an untrusted client.",
-    },
-    {
-      heading: "Remediation & Hardening",
-      content:
-        "During development, several security weaknesses were identified and addressed:\n\n• CSRF token handling was hardened for all state-changing API requests\n• Frontend governance guards were synchronized with backend enforcement to prevent UI/backend drift\n• Duplicate payment submission prevention was implemented\n• Role-based verification restrictions were tightened\n• Committee reconciliation workflows were enhanced with notification deep-linking\n• Financial transparency features (share capital exposure, KPI dashboard) were added to support governance oversight",
-    },
-    {
-      heading: "Validation",
-      content:
-        "Security controls were validated through:\n\n• Automated Django test suites verifying governance rule enforcement\n• React component tests verifying mode-based UI isolation\n• Manual testing of privilege escalation scenarios (direct URL access, API manipulation)\n• Verification that self-approval is blocked at both frontend and backend layers\n• Audit log completeness checks ensuring all state transitions are recorded",
-    },
-    {
-      heading: "Lessons Learned",
-      content:
-        '1. Security enforcement must be duplicated at every layer — frontend guards are UX, not security\n2. State machines (django-fsm) transform business rules from "guidelines" into structurally enforced constraints\n3. Audit logging should be designed as immutable from day one — retrofitting is far more complex\n4. Mode-based access control prevents the most common governance breach: context confusion\n5. Financial systems require explicit anti-patterns (no self-approval, no duplicate payments) to be coded as hard guards, not soft warnings',
-    },
-  ],
-  tools: [
-    "Django",
-    "Django REST Framework",
-    "django-fsm",
-    "React",
-    "TypeScript",
-    "PostgreSQL",
-  ],
-  relatedProject: "SGSS Medical Fund Portal",
-};
+export const writeupsData = [
+  {
+    title: "Incident Report: PCAP Network Intrusion Analysis",
+    date: "August 2026",
+    category: "Network Security & Incident Response",
+    summary:
+      "A technical incident report detailing a multi-stage intrusion involving a malicious ZIP archive, first-stage command-and-control, and Cobalt Strike deployment.",
+    sections: [
+      {
+        heading: "Executive Summary",
+        content:
+          "A user Eric was subjected to a phishing email leading to a compromised workstation. The multi-stage intrusion began with the download of a malicious ZIP archive from an external server (attirenepal.com), followed by a burst of TLS connections to three additional external domains (finejewels.com.au, thietbiagt.com, new.americold.com) used to stage further malicious files, then check-in traffic to a first-stage command-and-control (C2) domain, and culminating in the deployment of two Cobalt Strike C2 request. These Cobalt Strike IP addresses used during this session were independently confirmed as known C2 infrastructure via VirusTotal community intelligence. This workstation represents a full macro-to-C2 compromise chain and, if left unmitigated, would have given the attacker persistent remote access to the host.",
+      },
+      {
+        heading: "Scope & Objective",
+        content:
+          "• Data source analyzed: carnage.pcap\n• Tools used: Wireshark (Follow TCP Stream, Conversations, TLS/HTTP filters), VirusTotal Community\n• Objective: Identify the delivery mechanism, first-stage C2 channel, and Cobalt Strike infrastructure used in the intrusion, extract IOCs, map behavior to MITRE ATT&CK.",
+      },
+      {
+        heading: "Technical Findings",
+        content:
+          "1. Initial Access / Delivery: The victim host retrieved a ZIP archive from an external server containing a malicious document (chart-1530076591.xls).\n2. First-Stage C2 Channel: Shortly after, the host began issuing regular HTTP POST requests to maldivehost.net, consistent with a shell script used for periodic C2 check-ins.\n3. Cobalt Strike Deployment: Traffic pivoted to two additional external hosts, confirmed as active Cobalt Strike C2 servers (survmeter.live, securitybusinpuff.com).\n4. Secondary Malicious File Downloads: The host established TLS connections to three additional external domains confirmed as involved in malicious file download activity.\n5. Workstation I.P Scanning: The malware identified the compromised machine via api.ipify.org and attempted to spread spam using an SMTP connection to 185.125.204.174:8080.",
+      },
+      {
+        heading: "Impact Assessment",
+        content:
+          "The identification of live, confirmed Cobalt Strike traffic indicates that the attacker had created an active command channel to the host. Cobalt Strike is often employed for post-exploitation activities, including credential harvesting, lateral movement, and the staging of ransomware or additional payloads. The 12-minute delay between the initial execution of the document and the full Cobalt Strike suggests a swift, likely automated staging chain instead of manual hands-on-keyboard actions at this point in the capture.",
+      },
+      {
+        heading: "Recommendations",
+        content:
+          "1. Immediate: Immediately block all identified C2 IPs/domains at the perimeter firewall and DNS resolver.\n2. Short-term: Alert on HTTP requests where the Host header does not match the IP's identity.\n3. Long-term: Restrict execution of macros in Office documents originating from the internet, and sandbox all attachments containing Macro Office files before delivery to end users. Mandatory training on unsolicited document downloads from unknown sources.",
+      },
+    ],
+    tools: [
+      "Wireshark",
+      "Network Analysis",
+      "Splunk (SIEM)",
+      "Wireshark / PCAP Analysis",
+      "Network Miner",
+      "Brim",
+      "OSINT",
+      "Incident Response",
+    ],
+    relatedProject: "TryHackMe Carnage",
+    pdfUrl: "/writeups/Carnage-Incident-Report.md",
+  },
+  {
+    title:
+      "Security Hardening & Governance Controls in the SGSS Medical Fund Portal",
+    date: "August 2026",
+    category: "Application Security & Governance",
+    summary:
+      "A technical writeup examining the security architecture, governance controls, and hardening measures implemented in a production medical fund management system.",
+    sections: [
+      {
+        heading: "Context",
+        content:
+          "The SGSS Medical Fund Portal is a production system built for a community organization to manage medical claims, member contributions, and committee governance. The system replaced manual paper-based workflows that were vulnerable to fraud, accountability gaps, and inconsistent decision-making. It serves real users with real financial transactions, making security a first-order concern rather than an afterthought.",
+      },
+      {
+        heading: "Security Problem",
+        content:
+          "The system handles sensitive financial data (member contributions, claim payouts, fund balances) and governance decisions (committee approvals, member admissions). Key risks identified:\n\n• Unauthorized access to financial operations\n• Self-approval of claims by committee members (governance breach)\n• Inconsistent claim lifecycle transitions bypassing required approvals\n• Lack of accountability for administrative decisions\n• Missing audit trail for financial transactions\n• Context confusion between member and committee operations",
+      },
+      {
+        heading: "Threat / Risk Analysis",
+        content:
+          "The threat model considered:\n\n• Insider threats: Committee members approving their own claims or accessing unauthorized data\n• Privilege escalation: Members accessing committee-level operations through direct URL manipulation\n• State manipulation: Claims bypassing required governance workflow steps\n• Financial integrity: Duplicate payment submissions or unauthorized fund disbursements\n• Audit gaps: Actions taken without traceable accountability",
+      },
+      {
+        heading: "Architecture",
+        content:
+          "The system uses a Django REST Framework backend with a React TypeScript frontend. PostgreSQL handles persistent storage. The architecture enforces security at multiple layers:\n\n• Backend: Django permission classes, django-fsm state machines, custom governance guards\n• API: Token-based authentication, role-based serializers, context-aware viewsets\n• Frontend: Mode-based UI rendering, route guards, context isolation\n• Database: Row-level permission checks, immutable audit log table",
+      },
+      {
+        heading: "Security Controls Implemented",
+        content:
+          "Mode-Based Access Control (MBAC)\nThe system enforces strict context separation between four operational modes: Member, Committee, Admin, and System. Each mode has its own navigation, permitted actions, and API scope. A user operating in Member mode cannot access Committee operations even if they hold committee-level permissions — they must explicitly switch context, creating a clear audit signal.\n\nClaim Lifecycle State Machine (django-fsm)\nAll claims follow a rigid, programmatically enforced lifecycle: Draft → Submitted → Under Review → Approved/Rejected → Paid/Appealed. Transitions are guarded by permission checks and cannot be bypassed. Invalid state transitions (e.g., jumping from Draft to Paid) are structurally impossible.\n\nGovernance Guards\nHard-coded backend protections prevent self-approval (a committee member cannot approve their own claim), enforce quorum requirements for financial decisions, and validate that the adjudicating user has the correct committee role.\n\nImmutable Audit Log (GovernanceAuditLog)\nEvery state change, financial transaction, and governance decision is recorded in an append-only audit log with: timestamp, acting user, action type, previous state, new state, and contextual metadata. This log cannot be modified or deleted through the application.",
+      },
+      {
+        heading: "Access Control Deep Dive",
+        content:
+          "Roles and permissions are handled through Django's permission framework extended with custom committee-specific permissions:\n\n• Members: Can submit claims, view own contribution history, download statements\n• Committee Members: Can review claims, vote on approvals, view fund summaries\n• Treasurer: Additional permissions for payment processing and financial reconciliation\n• Admin: System configuration, user management, audit log access\n\nEach API endpoint validates both the user's role AND their current operating context (mode). Route-level guards on the frontend prevent direct URL access to unauthorized sections, but all enforcement is duplicated on the backend — the frontend is treated as an untrusted client.",
+      },
+      {
+        heading: "Remediation & Hardening",
+        content:
+          "During development, several security weaknesses were identified and addressed:\n\n• CSRF token handling was hardened for all state-changing API requests\n• Frontend governance guards were synchronized with backend enforcement to prevent UI/backend drift\n• Duplicate payment submission prevention was implemented\n• Role-based verification restrictions were tightened\n• Committee reconciliation workflows were enhanced with notification deep-linking\n• Financial transparency features (share capital exposure, KPI dashboard) were added to support governance oversight",
+      },
+      {
+        heading: "Validation",
+        content:
+          "Security controls were validated through:\n\n• Automated Django test suites verifying governance rule enforcement\n• React component tests verifying mode-based UI isolation\n• Manual testing of privilege escalation scenarios (direct URL access, API manipulation)\n• Verification that self-approval is blocked at both frontend and backend layers\n• Audit log completeness checks ensuring all state transitions are recorded",
+      },
+      {
+        heading: "Lessons Learned",
+        content:
+          '1. Security enforcement must be duplicated at every layer — frontend guards are UX, not security\n2. State machines (django-fsm) transform business rules from "guidelines" into structurally enforced constraints\n3. Audit logging should be designed as immutable from day one — retrofitting is far more complex\n4. Mode-based access control prevents the most common governance breach: context confusion\n5. Financial systems require explicit anti-patterns (no self-approval, no duplicate payments) to be coded as hard guards, not soft warnings',
+      },
+    ],
+    tools: [
+      "Django",
+      "Django REST Framework",
+      "django-fsm",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+    ],
+    relatedProject: "SGSS Medical Fund Portal",
+  },
+];
