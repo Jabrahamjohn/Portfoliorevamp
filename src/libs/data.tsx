@@ -577,11 +577,11 @@ export const certificationsData: CertificationData[] = [
     id: "ai-social-media",
     title: "AI Social Media Marketing",
     issuer: "ALX Africa",
-    date: "August 2026",
-    category: "Professional",
+    category: "Professional & Experience",
+    status: "Verified",
+    year: "2026",
     pdfUrl: "/certificates/CERTIFICATE-AI-Social-Media-Marketing-Course.pdf",
     details: "Certificate of Completion for AI Social Media Marketing Course.",
-    verified: true,
   },
   // ── Cybersecurity & Software ──
   {
@@ -893,3 +893,6 @@ export const writeupsData = [
     relatedProject: "SGSS Medical Fund Portal",
   },
 ];
+
+export const writeupData = writeupsData[1];
+
