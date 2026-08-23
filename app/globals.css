@@ -2,10 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   font-family: 'League Spartan', sans-serif;
 }
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  header, nav, aside, footer, button, .print\:hidden {
+    display: none !important;
+  }
+
+  main, article, section {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 20pt !important;
+    border-bottom: 1pt solid #ddd !important;
+    padding-bottom: 14pt !important;
+  }
+
+  pre, code, table {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    background: #f4f4f4 !important;
+    color: #000000 !important;
+    border: 1pt solid #ccc !important;
+  }
+}
+
