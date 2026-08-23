@@ -1,105 +1,96 @@
-# Abraham John's Portfolio
+# Abraham John — Technology Founder & Cybersecurity Analyst Portfolio
 
-Welcome to the repository for my personal portfolio website. This project is a modern, responsive, and dynamic single-page web application showcasing my skills, experience, and projects as a Systems Architect and Technology Integration Consultant.
+Welcome to the repository for Abraham John's personal engineering and cybersecurity incident reporting platform. Built on Next.js 16+ App Router and TypeScript, this platform showcases full-stack systems engineering, interactive threat detection journals, and high-impact incident response writeups.
 
-🔗 **Live Website:** [Abraham John's Portfolio](https://www.github.com/Jabrahamjohn)
+🔗 **Live Website:** [abrahamjohn.dev](https://github.com/Jabrahamjohn/Portfoliorevamp)
 
 ---
 
-## 🚀 Tech Stack
+## 🚀 Technology Stack
 
-The portfolio is built using modern front-end technologies:
-
-- **Framework/Library:** [React](https://react.dev/) (v18)
-- **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **Build Tool:** [Vite](https://vitejs.dev/)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **Animations:** [Framer Motion](https://www.framer.com/motion/) (for smooth fade-in and scroll interactions)
+- **Framework:** [Next.js 16+](https://nextjs.org/) (App Router with Turbopack bundler)
+- **Language:** [TypeScript 5.x](https://www.typescriptlang.org/) (Strict typing)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/) & Vanilla CSS with CSS custom properties
+- **Animations:** [Framer Motion](https://www.framer.com/motion/) (with reduced motion accessibility support)
 - **Icons:** [React Icons](https://react-icons.github.io/react-icons/)
-- **Form Submission:** [EmailJS](https://www.emailjs.com/) (handles contact form message delivery directly to email)
-- **Routing & Navigation:** 
-  - [React Router DOM](https://reactrouter.com/)
-  - [React Intersection Observer](https://github.com/theindigoproject/react-intersection-observer) (for active section highlighting in the navbar)
+- **Data Architecture:** Static typed JSON content models (`content/`) with SSG pre-rendering across all routes
+- **Documentation Suite:** Full PRD, TRD, App Flow, UI/UX design tokens, and ADR logs in `docs/`
 
 ---
 
-## ✨ Features
+## ✨ Key Features & Architecture
 
-- **Responsive Design:** Optimized for mobile, tablet, and desktop screens.
-- **Dark Mode / Light Mode Switcher:** Toggle theme preference instantly (powered by React Context).
-- **Active Navigation Indicator:** Automatically highlights the current page section in the header as you scroll.
-- **Interactive UX/UI:** Leverages Framer Motion for premium-feeling micro-animations and entrance transitions.
-- **Fully Functional Contact Form:** Sends secure messages via EmailJS API.
+- **Wide 2-Column Incident Command Deck:** `max-w-7xl` 12-column layout for long-form cybersecurity reports with sticky metrics, live reading progress, and interactive scrollspy TOC.
+- **Categorized IoC Explorer:** Interactive threat indicator filtering (IPs, file paths, registry keys, accounts) with one-click copy actions.
+- **Visual Chronological Timeline:** Incident progression stream with status nodes and timestamp callouts.
+- **Mobile-First Responsive Ergonomics:** Zero horizontal overflow, touch-friendly card layouts, and non-intrusive collapsible navigation drawers.
+- **Print & PDF Export:** Dedicated `@media print` stylesheet with page-break avoidance for clean document generation.
+- **Zero Runtime Warnings:** Clean console and verified static builds across all 15 routes.
 
 ---
 
 ## 🛠️ Local Development & Setup
 
-To run this project locally, follow these steps:
-
 ### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) installed.
+Make sure you have [Node.js 20+](https://nodejs.org/) installed.
 
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Jabrahamjohn/Portfoliorevamp.git
-   cd Portfoliorevamp
-   ```
+### Installation & Run
+```bash
+# 1. Clone the repository
+git clone https://github.com/Jabrahamjohn/Portfoliorevamp.git
+cd Portfoliorevamp
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+# 2. Install dependencies
+npm install
 
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-   Open your browser and navigate to `http://localhost:5173` (or the port specified in terminal).
+# 3. Run development server (Turbopack)
+npm run dev
 
-### Other Available Scripts
-- `npm run build` - Compile TypeScript and bundle the project for production.
-- `npm run lint` - Run ESLint checks.
-- `npm run preview` - Preview the production build locally.
+# 4. Run production build
+npm run build
+```
+
+Open your browser and navigate to `http://localhost:3000`.
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-├── public/             # Static assets (favicons, etc.)
-├── src/
-│   ├── assets/         # Images, illustrations, and compressed assets
-│   ├── components/     # Reusable UI sections (Hero, AboutMe, Projects, ContactMe, Skills, etc.)
-│   ├── context/        # React Context API providers (Dark Mode, Active Section)
-│   ├── libs/           # Project data lists, customized hooks, and helper functions
-│   ├── App.tsx         # Main application layout component
-│   └── main.tsx        # Application entry point
-├── package.json        # Project manifest and scripts
-├── tailwind.config.js  # Tailwind CSS configuration
-└── tsconfig.json       # TypeScript configuration
+├── app/                              # Next.js App Router root
+│   ├── layout.tsx                    # Root layout with theme provider & meta
+│   ├── page.tsx                      # Home page
+│   ├── globals.css                   # Global styles & print stylesheet
+│   ├── cybersecurity/
+│   │   ├── page.tsx                  # Cybersecurity overview & writeup list
+│   │   ├── writeups/[slug]/
+│   │   │   ├── page.tsx              # 2-column writeup host page (SSG)
+│   │   │   ├── WriteupSidebar.tsx    # Command Deck sidebar component
+│   │   │   └── WriteupRenderer.tsx   # Modular section cards renderer
+│   │   └── labs/[slug]/page.tsx      # Lab journal view (SSG)
+│   ├── engineering/page.tsx          # Software engineering showcase
+│   ├── certifications/page.tsx       # Credentials directory
+│   ├── cv/page.tsx                   # Curriculum Vitae
+│   └── ajnetworks/page.tsx           # AJNetworks entity details
+├── content/                          # Static typed JSON content models
+├── docs/                             # Engineering documentation suite
+│   ├── PRD.md                        # Product Requirements
+│   ├── TRD.md                        # Technical Requirements
+│   ├── APP_FLOW.md                   # Application Flow & Navigation
+│   ├── UI_UX.md                      # UI/UX & Card Stacking Standards
+│   ├── BACKEND_SCHEMA.md             # Content Schema & Contracts
+│   ├── IMPLEMENTATION_PLAN.md        # Build Phases
+│   ├── ARCHITECTURE.md               # System Architecture
+│   ├── DECISIONS.md                  # Decision Log (ADRs)
+│   ├── CHANGELOG.md                  # Release History
+│   └── IMPLEMENTATION_REPORT.md      # Detailed Implementation Report
+├── src/components/                   # Shared UI components
+├── AGENTS.md                         # Non-negotiable engineering standards
+└── package.json                      # Project manifest
 ```
 
 ---
 
-## 💼 Featured Projects
+## 📜 Engineering Standards
 
-The portfolio features the following projects:
-
-1. **Green Remedies** – An e-commerce web application for herbal products built as an open-source project hosted by Enoverlab.com.
-2. **Transit Flow Logistics** – A responsive logistics company landing page.
-3. **Audiophile E-commerce** – A responsive and interactive e-commerce store selling audio equipment.
-4. **Crappo Cryptocurrency** – A cryptocurrency landing page.
-5. **FoodEx Restaurant** – A static restaurant landing page featuring menus, chefs, and blog posts.
-6. **Gurdwara Siri Guru Singh Sabha Mombasa** – A community and events website for a Sikh temple.
-7. **Rotaract Nyali** – A non-profit community service organization website.
-8. **Bada Language Institute** – A learning management system and school website.
-
----
-
-## 🛡️ License
-
-This codebase is licensed under the [MIT License](file:///c:/Users/lenovo/AJ/Portfoliorevamp/LICENSE).
-
-**Note:** While you are welcome to use the styling, template, and layout of this portfolio for your own website, all personal text content, bio details, imagery, logos, and project references are copyright of **Abraham John**. Please replace them with your own information before deploying.
+This project follows the **AJNETWORKS Engineering Standard** codified in [`AGENTS.md`](./AGENTS.md). All pull requests must pass gate tests (`npm run build`, `npx tsc --noEmit`), follow Conventional Commits format, and preserve strict forensic and architectural integrity.

@@ -554,6 +554,33 @@ Instead of walkthroughs, structure evidence around:
 Where applicable, map investigations to recognized frameworks, including MITRE ATT&CK or OWASP methodologies (using OWASP WSTG as a methodological reference, not a checklist). The portfolio should demonstrate "I know how to investigate and reason about security problems" rather than "I know many cybersecurity tools."
 
 ---
+
+## UI/UX & Responsive Engineering Standards
+
+### 1. Responsive Design Standard
+- **Mobile-First Architecture:** Build mobile-first, expanding cleanly to tablet and wide desktop viewports (`max-w-7xl`).
+- **Content-Driven Breakpoints:** Use breakpoints based on content legibility rather than device labels.
+- **No Horizontal Overflow:** Containers must use `w-full max-w-full min-w-0` to avoid viewport overflow.
+- **Source-Order & DOM Integrity:** Visual layouts must preserve canonical semantic HTML reading order for keyboard navigation and screen readers.
+
+### 2. Mobile Card Standard
+- **Progressive Stacking as Presentation Option:** Progressive sticky stacking is a presentation option for mobile/tablet card collections, not a rigid requirement for every card.
+- **No Content Occlusion:** Stacking must never cover unread content, trap scrolling, or block interactive buttons.
+- **Reduced Motion Support:** Respect `prefers-reduced-motion: reduce` by disabling non-essential transforms and transitions while maintaining readable layout structure.
+- **Touch Targets & Focus:** Interactive elements must have minimum 44x44px touch targets and visible focus indicators.
+
+### 3. Long-Form Technical Report Standard
+- **Ergonomic 2-Column Desktop Layout:** Avoid narrow monolithic text sheets with blank gutters. Use wide layouts with a sticky Command Deck & Table of Contents on desktop (`lg:grid lg:grid-cols-12`).
+- **Modular Elevated Section Cards:** Break long investigations into distinct, scannable cards (Executive Summary, Scope Matrix, Interactive Timeline, Forensic Phases, Persistence, Categorized IoCs, Detection Rules, Final Verdict).
+- **Interactive Tools:** Provide copyable code blocks with clipboard feedback, filterable IoCs, live reading progress, and print/PDF `@media print` stylesheets.
+- **Zero Runtime Warnings:** All animation targets, scroll observers, and SSR components must produce zero console warnings.
+
+### 4. Security Content & Platform Integrity
+- **Evidence Integrity:** Preserve raw forensic findings, timestamps, and technical conclusions without fabricating or altering data.
+- **Zero Client Secrets:** Never expose API keys, environment variables, or private operational metadata in client-side bundles.
+- **Safe Rendering:** Sanitize all rendered content; handle clipboard permissions gracefully without unhandled exceptions.
+
+---
  
 ## Version History
 
