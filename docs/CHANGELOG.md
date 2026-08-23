@@ -5,7 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.0] - 2026-08-23
+## [1.3.1] - 2026-08-23
+
+### Fixed
+- **Vercel Output Directory**: Added `vercel.json` specifying `"framework": "nextjs"` to prevent Vercel CLI from searching for legacy Vite `dist` output.
+
+## [1.3.0] - 2026-08-23
 
 ### Added
 - **Incident Command Deck (`WriteupSidebar.tsx`)**: Quick-metrics summary card, live reading progress bar, active TOC scrollspy with `IntersectionObserver`, and action deck (Download Markdown, Print to PDF, Share link).
