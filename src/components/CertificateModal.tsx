@@ -1,3 +1,4 @@
+"use client";
 import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaTimes, FaExternalLinkAlt, FaDownload, FaShieldAlt } from "react-icons/fa";
@@ -146,3 +147,4 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ cert, onClose }) =>
 };
 
 export default CertificateModal;
+

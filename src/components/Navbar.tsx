@@ -1,4 +1,7 @@
-import { Logo, NavLinks, ThemeSwitcher } from "../components/main";
+"use client";
+import Logo from "./Logo";
+import NavLinks from "./NavLinks";
+import ThemeSwitcher from "./ThemeSwitcher";
 import MobileNav from "./MobileNav";
 
 const Navbar = () => {
@@ -24,3 +27,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+

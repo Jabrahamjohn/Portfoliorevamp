@@ -1,5 +1,6 @@
+"use client";
 import { useScrollView } from "../libs/hooks";
-import { Title } from "../components/main";
+import Title from "./Title";
 import {
   FaPaperPlane,
   FaLinkedin,
@@ -170,3 +171,4 @@ const ContactMe = () => {
   );
 };
 export default ContactMe;
+

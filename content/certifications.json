@@ -1,0 +1,152 @@
+{
+  "certifications": [
+    {
+      "id": "ai-social-media",
+      "title": "AI Social Media Marketing",
+      "issuer": "ALX Africa",
+      "category": "Professional & Experience",
+      "status": "Verified",
+      "year": "2026",
+      "pdfUrl": "/certificates/CERTIFICATE-AI-Social-Media-Marketing-Course.pdf",
+      "details": "Certificate of Completion for AI Social Media Marketing Course."
+    },
+    {
+      "id": "cybershujaa-30days",
+      "title": "CyberShujaa — 30 Days to Hire Challenge",
+      "issuer": "CyberShujaa",
+      "category": "Cybersecurity & Software",
+      "status": "Currently Participating",
+      "year": "2026",
+      "details": "Structured cybersecurity career development, practical hands-on security challenges & portfolio building."
+    },
+    {
+      "id": "alx-se-backend",
+      "title": "ALX Software Engineering Programme (Back-end)",
+      "issuer": "ALX / Holberton School",
+      "category": "Cybersecurity & Software",
+      "status": "Verified",
+      "year": "2024",
+      "credentialUrl": "https://intranet.alxswe.com/certificates/TsF68zxfnL",
+      "pdfUrl": "/certificates/alx-software-engineering-backend.pdf",
+      "previewImgUrl": "/certificates/previews/alx-software-engineering-backend.png",
+      "details": "12 Month intensive Software Engineering program specializing in Back-end systems architecture."
+    },
+    {
+      "id": "alx-ai-starter-kit",
+      "title": "ALX AI Starter Kit",
+      "issuer": "ALX Africa",
+      "category": "Cybersecurity & Software",
+      "status": "Verified",
+      "year": "2025",
+      "credentialUrl": "https://savanna.alxafrica.com/certificates/ehERZrSFm7",
+      "pdfUrl": "/certificates/alx-ai-starter-kit.pdf",
+      "previewImgUrl": "/certificates/previews/alx-ai-starter-kit.png",
+      "details": "Certificate of Achievement for artificial intelligence fundamentals, prompt engineering & practical AI workflows."
+    },
+    {
+      "id": "ec-council-ethical-hacking",
+      "title": "EC Council Ethical Hacking Essentials",
+      "issuer": "Cyber Shujaa / USIU-Africa / Serianu",
+      "category": "Cybersecurity & Software",
+      "status": "Completed",
+      "year": "2024",
+      "certNumber": "CS2024-DN2408221639195486",
+      "distinction": "With Distinction",
+      "pdfUrl": "/certificates/cybershujaa-ec-council-ethical-hacking.pdf",
+      "previewImgUrl": "/certificates/previews/cybershujaa-ec-council-ethical-hacking.png",
+      "details": "Ethical hacking principles, threat identification, network reconnaissance, and vulnerability exploitation."
+    },
+    {
+      "id": "moh-his-security",
+      "title": "Health Information Systems Security Management",
+      "issuer": "Ministry of Health Virtual Academy & UoN",
+      "category": "Cybersecurity & Software",
+      "status": "Completed",
+      "year": "2023",
+      "certNumber": "Serial 5019634385AJ",
+      "pdfUrl": "/certificates/moh-health-information-systems-security.pdf",
+      "previewImgUrl": "/certificates/previews/moh-health-information-systems-security.png",
+      "details": "Healthcare security governance, access management, regulatory compliance, and risk mitigation."
+    },
+    {
+      "id": "cisco-ethical-hacker",
+      "title": "Ethical Hacker",
+      "issuer": "Cisco Networking Academy",
+      "category": "Cybersecurity & Software",
+      "status": "Completed",
+      "year": "2024",
+      "pdfUrl": "/certificates/cisco-ethical-hacker.pdf",
+      "previewImgUrl": "/certificates/previews/cisco-ethical-hacker.png",
+      "details": "Penetration testing methodologies, vulnerability assessments, exploitation, and security report generation."
+    },
+    {
+      "id": "cisco-ccnav7-intro",
+      "title": "CCNAv7: Introduction to Networks",
+      "issuer": "Cisco Networking Academy",
+      "category": "Networking & Systems",
+      "status": "Completed",
+      "year": "2024",
+      "pdfUrl": "/certificates/cisco-ccnav7-introduction-to-networks.pdf",
+      "previewImgUrl": "/certificates/previews/cisco-ccnav7-introduction-to-networks.png",
+      "details": "Switching & routing configurations, IPv4/IPv6 subnetting, OSI model protocols, and network troubleshooting."
+    },
+    {
+      "id": "cisco-network-defense",
+      "title": "Network Defense",
+      "issuer": "Cisco Networking Academy",
+      "category": "Networking & Systems",
+      "status": "Completed",
+      "year": "2023",
+      "pdfUrl": "/certificates/cisco-network-defense.pdf",
+      "previewImgUrl": "/certificates/previews/cisco-network-defense.png",
+      "details": "Network security posture, simulated firewall implementation, identity lifecycle management, and PKI."
+    },
+    {
+      "id": "ndg-linux-unhatched",
+      "title": "NDG Linux Unhatched",
+      "issuer": "Network Development Group & Cisco",
+      "category": "Networking & Systems",
+      "status": "Completed",
+      "year": "2023",
+      "pdfUrl": "/certificates/ndg-linux-unhatched.pdf",
+      "previewImgUrl": "/certificates/previews/ndg-linux-unhatched.png",
+      "details": "Linux operating system command line interface, user administration, file permissions, and shell utilities."
+    },
+    {
+      "id": "alx-virtual-assistant",
+      "title": "ALX Virtual Assistant Programme",
+      "issuer": "ALX - The Room",
+      "category": "Professional & Experience",
+      "status": "Verified",
+      "year": "2022",
+      "credentialUrl": "https://www.virtualbadge.io/certificate-validator?credential=cer-d9b296b2-19c7-4741-ae7e-fb996834",
+      "certNumber": "cer-d9b296b2-19c7-4741-ae7e-fb996834",
+      "pdfUrl": "/certificates/alx-virtual-assistant.pdf",
+      "previewImgUrl": "/certificates/previews/alx-virtual-assistant.png",
+      "details": "Administrative workflows, professional communications, client management, and productivity toolsuites."
+    },
+    {
+      "id": "rotary-develop-a-speech",
+      "title": "Develop a Speech",
+      "issuer": "Rotary International",
+      "category": "Professional & Experience",
+      "status": "Verified",
+      "year": "2026",
+      "credentialUrl": "https://rotary.org/learn",
+      "pdfUrl": "/certificates/rotary-develop-a-speech.pdf",
+      "previewImgUrl": "/certificates/previews/rotary-develop-a-speech.png",
+      "details": "Leadership development, speech writing, public speaking, and impactful presentation strategies."
+    },
+    {
+      "id": "cisco-discovering-entrepreneurship",
+      "title": "Discovering Entrepreneurship",
+      "issuer": "Cisco Networking Academy",
+      "category": "Professional & Experience",
+      "status": "Completed",
+      "year": "2023",
+      "pdfUrl": "/certificates/cisco-discovering-entrepreneurship.pdf",
+      "previewImgUrl": "/certificates/previews/cisco-discovering-entrepreneurship.png",
+      "details": "Business opportunity research, value proposition design, pitch development, and lean startup frameworks."
+    }
+  ]
+}

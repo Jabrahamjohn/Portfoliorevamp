@@ -1,5 +1,7 @@
-import { Title } from "../components/main";
-import { skillCategories } from "../libs/data";
+"use client";
+import Title from "./Title";
+import engineeringData from "../../content/engineering.json";
+const skillCategories = engineeringData.skills;
 import { useScrollView } from "../libs/hooks";
 import { motion } from "framer-motion";
 
@@ -59,3 +61,4 @@ const Skills = () => {
   );
 };
 export default Skills;
+

@@ -1,7 +1,9 @@
+"use client";
 import { navMenu } from '../libs/data';
 import { motion } from 'framer-motion';
 import clsx from 'clsx';
 import { useActiveSectionContext } from '../context/avtive-section-context';
+import Link from 'next/link';
 
 const NavLinks = () => {
   const { activeSection, setActiveSection, setTimeOfLastClick } =
@@ -13,7 +15,7 @@ const NavLinks = () => {
         const { id, title, link } = menu;
         return (
           <li key={id} className="relative px-2 py-1 text-xs xl:text-sm font-medium whitespace-nowrap">
-            <a
+            <Link
               href={link}
               className={clsx(
                 "transition-all hover:text-gray-950 dark:hover:text-white",
@@ -27,7 +29,7 @@ const NavLinks = () => {
               }}
             >
               {title}
-            </a>
+            </Link>
             {title === activeSection && (
               <motion.span
                 layoutId="activeSection"
@@ -46,3 +48,4 @@ const NavLinks = () => {
   );
 };
 export default NavLinks;
+

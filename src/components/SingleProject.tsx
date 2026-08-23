@@ -1,7 +1,10 @@
-import { useRef } from "react";
-import { useScroll, useTransform, motion } from "framer-motion";
+"use client";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
+import { useRef } from "react";
+import { useScroll, useTransform, motion } from "framer-motion";
+
+
 import { FaGithub, FaUpRightFromSquare, FaShieldHalved } from "react-icons/fa6";
 import type { ProjectData } from "../libs/types";
 
@@ -188,3 +191,6 @@ const SingleProject = (project: ProjectData) => {
   );
 };
 export default SingleProject;
+
+
+

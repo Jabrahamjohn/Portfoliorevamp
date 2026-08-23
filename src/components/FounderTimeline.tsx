@@ -1,5 +1,7 @@
-import { Title } from "../components/main";
-import { founderTimelineData } from "../libs/data";
+"use client";
+import Title from "./Title";
+import engineeringData from "../../content/engineering.json";
+const founderTimelineData = engineeringData.timeline;
 import { useScrollView } from "../libs/hooks";
 import { motion } from "framer-motion";
 
@@ -60,3 +62,4 @@ const FounderTimeline = () => {
 };
 
 export default FounderTimeline;
+

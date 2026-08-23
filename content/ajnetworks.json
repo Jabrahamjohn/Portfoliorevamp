@@ -1,0 +1,120 @@
+{
+  "caseStudies": [
+    {
+      "id": "sgss-portal",
+      "title": "SGSS Medical Fund Portal",
+      "category": "Security & Systems Engineering",
+      "statusLabel": "Delivered",
+      "problem": "A community medical fund needed a secure, transparent digital platform to manage member contributions, claims processing, and committee governance — replacing manual paper workflows vulnerable to fraud, lost records, and self-approval accountability gaps.",
+      "role": "Lead Systems Architect & Security Engineer",
+      "analysis": "Analyzed claims lifecycle vulnerabilities. Identified high-risk vectors: self-approval of claims by adjudicators, out-of-order state jumps (e.g. Draft directly to Paid), untracked financial payouts, and lack of tamper-proof audit trails.",
+      "approach": "Modeled Mode-Based Access Control (MBAC) to separate operational contexts (Member, Committee, Admin, System). Designed a deterministic claims lifecycle state machine and append-only audit trail.",
+      "architecture": "Django REST Framework backend connected to PostgreSQL, serving a React TypeScript single-page application. Implemented django-fsm for rigid state transitions and custom permission classes for context isolation.",
+      "security": "Programmatic governance guards block self-approval on claims. Built an append-only GovernanceAuditLog table capturing acting user, timestamp, state delta, and context. CSRF token protection and role-based serializers.",
+      "stackUsed": [
+        "Django",
+        "DRF",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "django-fsm",
+        "RBAC",
+        "Nginx"
+      ],
+      "outcome": "Deployed to live production serving active community members. Programmatically eliminated self-approval fraud opportunities. 100% of financial and administrative state transitions recorded in immutable audit logs.",
+      "evidenceText": "Deployed live production system. Full technical security writeup published in portfolio.",
+      "imageUrl": "/assets/compressed/sirigurusinghsabha.png",
+      "url": "https://medical.sgssmombasa.org/",
+      "github": "https://github.com/Jabrahamjohn/sikh-temple-website",
+      "writeupSlug": "sgss-medical-fund-security"
+    },
+    {
+      "id": "bada-language-institute",
+      "title": "Bada Language Institute Digital Platform",
+      "category": "Software Engineering / LMS & Digital Operations",
+      "statusLabel": "Delivered",
+      "problem": "An international language institute lacked a centralized digital infrastructure for student onboarding, course information dissemination, application processing, and institutional branding.",
+      "role": "Technology Lead & Principal Developer",
+      "analysis": "Evaluated student journey bottlenecks, application form conversion rates, cross-device responsiveness, and content management workflows.",
+      "approach": "Architected a responsive learning institute portal and management platform optimizing admissions pipelines and student communication channels.",
+      "architecture": "Designed modern responsive layout with Wix Studio architecture, integrated admissions forms, event calendars, and multi-language support assets.",
+      "security": "SSL/TLS security enforcement, form validation, spam protection, and role-based administrative content access.",
+      "stackUsed": [
+        "Wix Studio",
+        "Custom CSS",
+        "Form Automation",
+        "Analytics",
+        "SEO"
+      ],
+      "outcome": "Streamlined student inquiries and enrollment workflows. Established a professional digital presence for international student recruitment.",
+      "evidenceText": "Live web application accessible at badaglobal-bli.com.",
+      "imageUrl": "/assets/compressed/bli.png",
+      "url": "https://www.badaglobal-bli.com/"
+    },
+    {
+      "id": "rotaract-nyali",
+      "title": "Rotaract Club of Nyali Platform",
+      "category": "Software Engineering / Digital Operations",
+      "statusLabel": "Delivered",
+      "problem": "A non-profit community service organization needed a centralized portal to showcase community service initiatives, streamline event registration, manage member engagement, and publish public impact reports.",
+      "role": "Full-Stack Developer & Operations Consultant",
+      "analysis": "Identified friction points in volunteer onboarding, event attendance tracking, and public fundraising transparency.",
+      "approach": "Built a modern, responsive web application highlighting community service projects, leadership structures, and event participation features.",
+      "architecture": "React TypeScript frontend styled with TailwindCSS, utilizing dynamic motion components for enhanced user engagement.",
+      "security": "Secure HTTPS deployment, client-side input validation, and privacy-respecting contact forms.",
+      "stackUsed": [
+        "React",
+        "TailwindCSS",
+        "TypeScript",
+        "Framer Motion"
+      ],
+      "outcome": "Increased volunteer participation visibility, digitized event promotion, and established a centralized information hub for community partners.",
+      "evidenceText": "Live non-profit platform accessible at rotaractnyali.org.",
+      "imageUrl": "/assets/compressed/racnyali.png",
+      "url": "https://rotaractnyali.org/"
+    },
+    {
+      "id": "transit-flow",
+      "title": "Transit Flow Logistics System",
+      "category": "Software Engineering / Demonstration Platform",
+      "statusLabel": "Delivered",
+      "problem": "Demonstrating high-performance frontend architecture, responsive layout engineering, and modern component design for supply chain and logistics operations.",
+      "role": "Frontend Engineer",
+      "analysis": "Analyzed mobile responsiveness benchmarks, asset loading performance, and UI layout hierarchy for complex enterprise dashboards.",
+      "approach": "Engineered a modular React UI codebase demonstrating responsive UI patterns, micro-interactions, and accessible styling.",
+      "architecture": "React with TailwindCSS and custom asset compression pipelines for sub-second page loads.",
+      "security": "Client-side route guards, secure asset delivery, and validated user input fields.",
+      "stackUsed": [
+        "React",
+        "TailwindCSS",
+        "JavaScript",
+        "Figma"
+      ],
+      "outcome": "Successfully demonstrated frontend software engineering capabilities with responsive design benchmarks.",
+      "evidenceText": "Live application deployed on Netlify.",
+      "imageUrl": "/assets/logistics.png",
+      "url": "https://transit-flow-logistics.netlify.app"
+    }
+  ],
+  "ajnetworksInfo": {
+    "companyName": "AJNETWORKS",
+    "tagline": "Technology Consulting & Engineering Delivery",
+    "description": "AJNETWORKS is Abraham John's technology practice for helping organizations turn complex business problems into secure, scalable digital systems.",
+    "methodology": [
+      "Discover",
+      "Architect",
+      "Build",
+      "Secure",
+      "Deploy",
+      "Support"
+    ],
+    "services": [
+      "Systems Architecture & Engineering",
+      "Cybersecurity Assessment & Auditing",
+      "Full-Stack Web Application Development",
+      "Cloud Infrastructure & Server Hardening",
+      "Digital Operations & Process Automation"
+    ],
+    "url": "https://ajnetworks.co"
+  }
+}

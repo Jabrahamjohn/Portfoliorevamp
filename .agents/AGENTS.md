@@ -525,6 +525,36 @@ Does not apply to routine coding, small features, or obvious changes.
 
 
 
+## Cybersecurity Portfolio Principle
+
+The cybersecurity section must NOT become a generic "hacker portfolio." It must communicate AJ's development toward a professional Security Analyst / SOC Analyst role. 
+
+**Prioritize evidence of:**
+- analytical thinking
+- investigation
+- log analysis
+- network analysis
+- detection
+- incident analysis
+- vulnerability assessment
+- security controls
+- risk analysis
+- remediation
+- documentation
+- repeatable methodology
+- security engineering
+- governance and auditability
+
+**Rule on Tools:** Tools (Kali, Nmap, Wireshark, Burp Suite, Splunk, etc.) are supporting evidence, not the primary story. Do not create content structures whose primary purpose is listing tools.
+
+**Required Evidence Structure:**
+Instead of walkthroughs, structure evidence around:
+`SCENARIO → OBJECTIVE → SCOPE → METHODOLOGY → EVIDENCE → ANALYSIS → FINDINGS → IMPACT → DETECTION / RESPONSE → REMEDIATION → LESSONS LEARNED`
+
+Where applicable, map investigations to recognized frameworks, including MITRE ATT&CK or OWASP methodologies (using OWASP WSTG as a methodological reference, not a checklist). The portfolio should demonstrate "I know how to investigate and reason about security problems" rather than "I know many cybersecurity tools."
+
+---
+ 
 ## Version History
 
 ### v1.0.0

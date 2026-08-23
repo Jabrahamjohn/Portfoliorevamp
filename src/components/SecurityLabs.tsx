@@ -1,5 +1,7 @@
-import { Title } from "../components/main";
-import { labsData } from "../libs/data";
+"use client";
+import Title from "./Title";
+import cybersecurityData from "../../content/cybersecurity.json";
+const labsData = cybersecurityData.labs;
 import { useScrollView } from "../libs/hooks";
 import { motion } from "framer-motion";
 import { FaFlask, FaUpRightFromSquare } from "react-icons/fa6";
@@ -56,3 +58,4 @@ const SecurityLabs = () => {
   );
 };
 export default SecurityLabs;
+

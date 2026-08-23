@@ -1,6 +1,8 @@
+"use client";
 import { useState } from "react";
-import { Title } from "../components/main";
-import { caseStudiesData } from "../libs/data";
+import Title from "./Title";
+import ajnetworksJson from "../../content/ajnetworks.json";
+const caseStudiesData = ajnetworksJson.caseStudies;
 import { useScrollView } from "../libs/hooks";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -265,3 +267,4 @@ const CaseStudies = () => {
 };
 
 export default CaseStudies;
+

@@ -1,5 +1,7 @@
-import { Title } from "../components/main";
-import { securityPracticeData } from "../libs/data";
+"use client";
+import Title from "./Title";
+import cybersecurityData from "../../content/cybersecurity.json";
+const securityPracticeData = cybersecurityData.practice;
 import { useScrollView } from "../libs/hooks";
 import { motion } from "framer-motion";
 import { FaShieldHalved, FaLock, FaCircleCheck, FaFileLines, FaFlask } from "react-icons/fa6";
@@ -85,3 +87,4 @@ const SecurityPractice = () => {
 };
 
 export default SecurityPractice;
+

@@ -1,6 +1,9 @@
+"use client";
 import React from "react";
-import { SingleProject, Title } from "../components/main";
-import { projectsData } from "../libs/data";
+import SingleProject from "./SingleProject";
+import Title from "./Title";
+import engineeringData from "../../content/engineering.json";
+const projectsData = engineeringData.projects;
 import { useScrollView } from "../libs/hooks";
 
 const Projects = () => {
@@ -75,3 +78,4 @@ const Projects = () => {
   );
 };
 export default Projects;
+

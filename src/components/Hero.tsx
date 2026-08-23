@@ -1,3 +1,6 @@
+"use client";
+import { LazyLoadImage } from "react-lazy-load-image-component";
+import "react-lazy-load-image-component/src/effects/blur.css";
 import {
   FaArrowRightLong,
   FaDownload,
@@ -7,17 +10,14 @@ import {
   FaBriefcase,
   FaDiagramProject,
 } from "react-icons/fa6";
-import userImage from "../assets/aj.jpg";
-import userImageCompressed from "../assets/compressed/aj.jpg";
+const userImage = "/assets/aj.jpg";
+const userImageCompressed = "/assets/compressed/aj.jpg";
 import { useScrollView } from "../libs/hooks";
-import { useActiveSectionContext } from "../context/avtive-section-context";
 import { motion } from "framer-motion";
-import { LazyLoadImage } from "react-lazy-load-image-component";
-import "react-lazy-load-image-component/src/effects/blur.css";
+import Link from "next/link";
 
 const Hero = () => {
   const { ref } = useScrollView("Home", 0.5);
-  const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
 
   return (
     <div
@@ -96,24 +96,16 @@ const Hero = () => {
 
           {/* CTAs */}
           <aside className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 mt-2">
-            <a
+            <Link
               className="group bg-cyan-700 rounded-full flex items-center gap-3 py-3 px-6 text-sm font-semibold text-white hover:bg-cyan-800 hover:scale-105 transition shadow-lg shadow-cyan-700/20 active:scale-100 dark:bg-cyan-600 dark:hover:bg-cyan-500"
-              href="#case-studies"
-              onClick={() => {
-                setActiveSection("Case Studies");
-                setTimeOfLastClick(Date.now());
-              }}
+              href="/engineering"
             >
-              <FaDiagramProject /> View Case Studies
-            </a>
+              <FaDiagramProject /> View Engineering Projects
+            </Link>
 
             <a
               className="group bg-gray-950 rounded-full flex items-center gap-3 py-3 px-6 text-sm font-semibold text-gray-50 hover:scale-105 transition shadow-lg shadow-black/20 active:scale-100 dark:bg-white/10 dark:hover:bg-white/15"
-              href="#contact"
-              onClick={() => {
-                setActiveSection("Contact");
-                setTimeOfLastClick(Date.now());
-              }}
+              href="mailto:jabrahamjohns@gmail.com"
             >
               Get in Touch
               <FaArrowRightLong className="text-white/50 group-hover:translate-x-1 transition" />
@@ -155,3 +147,6 @@ const Hero = () => {
 };
 
 export default Hero;
+
+
+

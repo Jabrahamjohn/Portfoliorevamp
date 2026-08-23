@@ -1,0 +1,221 @@
+{
+  "projects": [
+    {
+      "projectName": "SGSS Medical Fund Portal",
+      "category": "security",
+      "status": "live",
+      "description": "A governance-driven medical claims management system with role-based access control, committee workflow enforcement, financial controls, and full audit trail capabilities.",
+      "problem": "A community medical fund needed a secure, transparent system to manage member contributions, claims processing, and committee governance — replacing manual paper-based workflows vulnerable to fraud and accountability gaps.",
+      "securityContext": "Required strict separation between member, committee, and admin roles. Financial transactions demanded audit trails. Committee decisions required multi-step approval workflows with governance guards against self-approval and unauthorized adjudication.",
+      "approach": "Built a full-stack system with Django REST Framework backend and React TypeScript frontend. Implemented django-fsm for rigid state machine transitions on claims lifecycle. Created an immutable GovernanceAuditLog for all state changes. Enforced mode-based access control (Member / Committee / Admin / System contexts).",
+      "outcome": "Deployed to production serving a real community organization. All governance workflows enforced programmatically. Complete audit trail for financial and administrative actions.",
+      "stackUsed": [
+        "Django",
+        "DRF",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "django-fsm",
+        "RBAC"
+      ],
+      "imageUrl": "",
+      "compressedImg": "",
+      "url": "",
+      "github": "",
+      "writeup": true
+    },
+    {
+      "projectName": "Green Remedies",
+      "category": "professional",
+      "status": "completed",
+      "description": "An open-source e-commerce web application for herbal products, built collaboratively with product managers, designers, and developers during an Enoverlab internship.",
+      "stackUsed": [
+        "React",
+        "TailwindCSS",
+        "Figma",
+        "AOS library",
+        "Kinde Auth"
+      ],
+      "imageUrl": "/assets/greenremedies.png",
+      "url": "https://thegreenremedies.com",
+      "compressedImg": ""
+    },
+    {
+      "projectName": "Gurdwara Siri Guru Singh Sabha Mombasa",
+      "category": "professional",
+      "status": "live",
+      "description": "A production community website for a Sikh temple, providing information about events, services, and community activities.",
+      "stackUsed": [
+        "React",
+        "TailwindCSS",
+        "TypeScript"
+      ],
+      "imageUrl": "/assets/compressed/sirigurusinghsabha.png",
+      "url": "https://medical.sgssmombasa.org/",
+      "compressedImg": "/assets/compressed/sirigurusinghsabha.png",
+      "github": "https://github.com/Jabrahamjohn/sikh-temple-website"
+    },
+    {
+      "projectName": "Rotaract Nyali",
+      "category": "professional",
+      "status": "live",
+      "description": "A nonprofit organization website for the Rotaract Nyali group, showcasing community service projects and activities.",
+      "stackUsed": [
+        "React",
+        "TailwindCSS",
+        "TypeScript"
+      ],
+      "imageUrl": "/assets/compressed/racnyali.png",
+      "url": "https://rotaractnyali.org/",
+      "compressedImg": "/assets/compressed/racnyali.png"
+    },
+    {
+      "projectName": "Bada Language Institute",
+      "category": "professional",
+      "status": "live",
+      "description": "A learning management system and school website for the Bada Language Institute.",
+      "stackUsed": [
+        "Wix Studio"
+      ],
+      "imageUrl": "/assets/compressed/bli.png",
+      "url": "https://www.badaglobal-bli.com/",
+      "compressedImg": "/assets/compressed/bli.png"
+    },
+    {
+      "projectName": "Transit Flow Logistics",
+      "category": "demonstration",
+      "status": "completed",
+      "description": "A fully responsive landing page for a logistics company demonstrating frontend engineering skills.",
+      "stackUsed": [
+        "React",
+        "TailwindCSS",
+        "Figma"
+      ],
+      "imageUrl": "/assets/logistics.png",
+      "url": "https://transit-flow-logistics.netlify.app",
+      "compressedImg": "/assets/compressed/logisticsBlur.jpg"
+    },
+    {
+      "projectName": "Audiophile E-commerce",
+      "category": "demonstration",
+      "status": "completed",
+      "description": "A fully responsive and functional e-commerce website for audio equipment with dynamic routing and cart functionality.",
+      "stackUsed": [
+        "React",
+        "TailwindCSS",
+        "Framer Motion",
+        "Figma"
+      ],
+      "imageUrl": "/assets/audiophile.png",
+      "url": "https://audiophile-estore.netlify.app",
+      "compressedImg": "/assets/compressed/audiophile.jpg"
+    },
+    {
+      "projectName": "Crappo Cryptocurrency",
+      "category": "demonstration",
+      "status": "completed",
+      "description": "A responsive landing page for a cryptocurrency platform.",
+      "stackUsed": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "imageUrl": "/assets/crappo.png",
+      "url": "https://crappo-crypto-page.netlify.app",
+      "compressedImg": "/assets/compressed/crappo.jpg"
+    },
+    {
+      "projectName": "FoodEx Restaurant",
+      "category": "demonstration",
+      "status": "completed",
+      "description": "A responsive static restaurant landing page featuring menus, chefs, and blog posts.",
+      "stackUsed": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "imageUrl": "/assets/foodex.png",
+      "url": "https://foodex-restaurant.netlify.app",
+      "compressedImg": "/assets/compressed/foodex.jpg"
+    }
+  ],
+  "skills": [
+    {
+      "title": "Security & Analysis",
+      "skills": [
+        "Security Analysis",
+        "Network Security",
+        "Vulnerability Assessment",
+        "Security Auditing",
+        "Access Control & IAM",
+        "Authentication & Authorization",
+        "Incident Response",
+        "Compliance-Aware Design",
+        "Secure Systems Architecture"
+      ]
+    },
+    {
+      "title": "Systems & Infrastructure",
+      "skills": [
+        "Linux Administration",
+        "Networking & DNS",
+        "Nginx",
+        "Cloud Infrastructure",
+        "Deployment & CI/CD",
+        "Cloudflare",
+        "Server Hardening",
+        "DevSecOps"
+      ]
+    },
+    {
+      "title": "Development",
+      "skills": [
+        "Python (Django / DRF)",
+        "React & TypeScript",
+        "SQL (PostgreSQL / MySQL)",
+        "REST API Design",
+        "Git / GitHub",
+        "HTML / CSS / JavaScript"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "ALX / Holberton School",
+      "degree": "Software Engineering",
+      "status": "Completed"
+    }
+  ],
+  "timeline": [
+    {
+      "year": "2021",
+      "title": "Founded AJNETWORKS",
+      "organization": "AJNETWORKS",
+      "description": "Established technology consulting practice focusing on systems architecture, web development, and digital operations for local organizations."
+    },
+    {
+      "year": "2023",
+      "title": "Systems Engineering & Health IT Security",
+      "organization": "Ministry of Health Virtual Academy / UoN",
+      "description": "Developed expertise in health information systems security management, data privacy compliance, and infrastructure hardening."
+    },
+    {
+      "year": "2024",
+      "title": "Software Engineering Specialization & IT Attachment",
+      "organization": "ALX / Holberton School & SGS Kenya",
+      "description": "Graduated 12-month intensive ALX Software Engineering program (Back-end). Served as Volunteer Peer-Reviewer (Score: 106.16%). Executed IT attachment at SGS Kenya."
+    },
+    {
+      "year": "2024–Present",
+      "title": "Institutional Technology Leadership",
+      "organization": "Bada Language Institute / Community Projects",
+      "description": "Led digital platform development for Bada Language Institute and community non-profit portals, managing end-to-end engineering pipelines."
+    },
+    {
+      "year": "2026",
+      "title": "Consulting-Led Practice & Security Analyst Focus",
+      "organization": "AJNETWORKS & CyberShujaa",
+      "description": "Advancing cybersecurity specialization through CyberShujaa 30 Days to Hire Challenge while delivering secure systems architecture via AJNETWORKS."
+    }
+  ]
+}

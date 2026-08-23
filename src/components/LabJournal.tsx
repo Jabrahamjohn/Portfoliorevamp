@@ -1,14 +1,16 @@
+"use client";
 import { useState } from "react";
-import { Title } from "../components/main";
-import { labJournalData } from "../libs/data";
+import Title from "./Title";
+import cybersecurityData from "../../content/cybersecurity.json";
+const labJournalData = cybersecurityData.journal;
 import { useScrollView } from "../libs/hooks";
-import { motion, AnimatePresence } from "framer-motion";
-import { FaFlask, FaXmark, FaGithub, FaTerminal, FaWrench, FaLightbulb } from "react-icons/fa6";
+import { motion } from "framer-motion";
+import { FaFlask, FaTerminal, FaWrench, FaLightbulb, FaGithub, FaXmark } from "react-icons/fa6";
+import Link from "next/link";
 import type { LabJournalEntry } from "../libs/types";
 
 const LabJournal = () => {
-  const { ref } = useScrollView("Lab Journal");
-  const [selectedEntry, setSelectedEntry] = useState<LabJournalEntry | null>(null);
+  const { ref } = useScrollView("Labs", 0.3);
 
   return (
     <motion.section
@@ -66,143 +68,15 @@ const LabJournal = () => {
               </div>
             </div>
 
-            <button
-              onClick={() => setSelectedEntry(entry)}
+            <Link
+              href={`/cybersecurity/labs/${entry.id}`}
               className="w-full mt-2 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 rounded-xl transition"
             >
               <FaFlask className="text-xs" /> View Lab Findings
-            </button>
+            </Link>
           </motion.div>
         ))}
       </div>
-
-      {/* Lab Detail Modal */}
-      <AnimatePresence>
-        {selectedEntry && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
-              className="relative w-full max-w-3xl max-h-[90vh] bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-left"
-            >
-              {/* Header */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
-                    <FaFlask className="text-xl" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-neutral-900 dark:text-white leading-tight">
-                      {selectedEntry.title}
-                    </h3>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                      Category: {selectedEntry.category} • Date: {selectedEntry.date}
-                    </p>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setSelectedEntry(null)}
-                  className="p-2 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white rounded-full hover:bg-neutral-200 dark:hover:bg-neutral-800 transition"
-                  aria-label="Close modal"
-                >
-                  <FaXmark className="text-lg" />
-                </button>
-              </div>
-
-              {/* Body */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-5 text-sm">
-                <div>
-                  <h4 className="font-bold text-cyan-700 dark:text-cyan-400 text-xs uppercase tracking-widest mb-1 flex items-center gap-1.5">
-                    <FaTerminal /> Environment &amp; Objective
-                  </h4>
-                  <p className="text-gray-700 dark:text-gray-300 text-xs mb-1 font-semibold">
-                    Target Environment: {selectedEntry.environment}
-                  </p>
-                  <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                    {selectedEntry.objective}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-bold text-cyan-700 dark:text-cyan-400 text-xs uppercase tracking-widest mb-1 flex items-center gap-1.5">
-                    <FaWrench /> Tools &amp; Instrumentation
-                  </h4>
-                  <div className="flex flex-wrap gap-1.5">
-                    {selectedEntry.tools.map((t) => (
-                      <span
-                        key={t}
-                        className="text-xs font-mono px-2.5 py-1 rounded bg-neutral-100 dark:bg-white/10 text-neutral-800 dark:text-neutral-200"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="font-bold text-cyan-700 dark:text-cyan-400 text-xs uppercase tracking-widest mb-1">
-                    Analysis &amp; Execution Strategy
-                  </h4>
-                  <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                    {selectedEntry.analysis}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-bold text-cyan-700 dark:text-cyan-400 text-xs uppercase tracking-widest mb-1">
-                    Security Findings &amp; Evidence
-                  </h4>
-                  <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-2">
-                    {selectedEntry.findings}
-                  </p>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 italic">
-                    Evidence captured: {selectedEntry.evidence}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-bold text-cyan-700 dark:text-cyan-400 text-xs uppercase tracking-widest mb-1">
-                    Remediation &amp; Recommendation
-                  </h4>
-                  <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                    {selectedEntry.recommendation}
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                  <h4 className="font-bold text-cyan-800 dark:text-cyan-300 text-xs uppercase tracking-widest mb-1 flex items-center gap-1.5">
-                    <FaLightbulb /> Key Practical Lessons Learned
-                  </h4>
-                  <p className="text-xs text-cyan-900 dark:text-cyan-200 font-medium">
-                    {selectedEntry.lessonsLearned}
-                  </p>
-                </div>
-              </div>
-
-              {/* Footer */}
-              <div className="flex items-center justify-between px-6 py-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50">
-                <span className="text-xs text-neutral-500 dark:text-neutral-400">
-                  CyberShujaa Practical Lab Series
-                </span>
-
-                {selectedEntry.githubUrl && (
-                  <a
-                    href={selectedEntry.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-cyan-600 hover:bg-cyan-700 rounded-lg transition"
-                  >
-                    <FaGithub /> View Lab Repo
-                  </a>
-                )}
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </motion.section>
   );
 };

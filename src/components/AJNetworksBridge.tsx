@@ -1,5 +1,7 @@
-import { Title } from "../components/main";
-import { ajnetworksData } from "../libs/data";
+"use client";
+import Title from "./Title";
+import ajnetworksJson from "../../content/ajnetworks.json";
+const ajnetworksData = ajnetworksJson.ajnetworksInfo;
 import { useScrollView } from "../libs/hooks";
 import { motion } from "framer-motion";
 import { FaBuildingColumns, FaArrowRightLong, FaCircleCheck } from "react-icons/fa6";
@@ -92,3 +94,4 @@ const AJNetworksBridge = () => {
 };
 
 export default AJNetworksBridge;
+

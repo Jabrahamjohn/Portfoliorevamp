@@ -525,6 +525,36 @@ Does not apply to routine coding, small features, or obvious changes.
 
 
 
+## Cybersecurity Portfolio Principle
+
+The cybersecurity section must NOT become a generic "hacker portfolio." It must communicate AJ's development toward a professional Security Analyst / SOC Analyst role. 
+
+**Prioritize evidence of:**
+- analytical thinking
+- investigation
+- log analysis
+- network analysis
+- detection
+- incident analysis
+- vulnerability assessment
+- security controls
+- risk analysis
+- remediation
+- documentation
+- repeatable methodology
+- security engineering
+- governance and auditability
+
+**Rule on Tools:** Tools (Kali, Nmap, Wireshark, Burp Suite, Splunk, etc.) are supporting evidence, not the primary story. Do not create content structures whose primary purpose is listing tools.
+
+**Required Evidence Structure:**
+Instead of walkthroughs, structure evidence around:
+`SCENARIO → OBJECTIVE → SCOPE → METHODOLOGY → EVIDENCE → ANALYSIS → FINDINGS → IMPACT → DETECTION / RESPONSE → REMEDIATION → LESSONS LEARNED`
+
+Where applicable, map investigations to recognized frameworks, including MITRE ATT&CK or OWASP methodologies (using OWASP WSTG as a methodological reference, not a checklist). The portfolio should demonstrate "I know how to investigate and reason about security problems" rather than "I know many cybersecurity tools."
+
+---
+ 
 ## Version History
 
 ### v1.0.0
@@ -541,3 +571,13 @@ Merged engineering philosophies from multiple AI agent specifications into a uni
 - Documentation standards
 - Completion protocol
 - Engineering philosophy 
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

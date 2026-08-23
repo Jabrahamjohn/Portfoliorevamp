@@ -1,27 +1,18 @@
-import { Title } from "../components/main";
-import { writeupsData } from "../libs/data";
+"use client";
+import Title from "./Title";
+import cybersecurityData from "../../content/cybersecurity.json";
+const writeupsData = cybersecurityData.writeups;
 import { useScrollView } from "../libs/hooks";
 import { motion } from "framer-motion";
-import { useState } from "react";
 import {
   FaShieldHalved,
-  FaChevronDown,
-  FaChevronUp,
+  FaArrowRightLong,
   FaDownload,
 } from "react-icons/fa6";
+import Link from "next/link";
 
 const Writeups = () => {
   const { ref } = useScrollView("Writeups", 0.2);
-  const [expandedSections, setExpandedSections] = useState<
-    Record<string, number | null>
-  >({});
-
-  const toggleSection = (writeupIndex: number, sectionIndex: number) => {
-    setExpandedSections((prev) => ({
-      ...prev,
-      [writeupIndex]: prev[writeupIndex] === sectionIndex ? null : sectionIndex,
-    }));
-  };
 
   return (
     <section
@@ -78,46 +69,10 @@ const Writeups = () => {
               </p>
             </div>
 
-            {/* Writeup Sections (Accordion) */}
-            <div className="divide-y divide-gray-100 dark:divide-gray-800">
-              {writeup.sections.map((section, i) => (
-                <div key={i}>
-                  <button
-                    onClick={() => toggleSection(writeupIdx, i)}
-                    className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
-                  >
-                    <h4 className="font-semibold text-gray-900 dark:text-white dark:font-normal">
-                      {section.heading}
-                    </h4>
-                    {expandedSections[writeupIdx] === i ? (
-                      <FaChevronUp className="text-gray-400 text-sm flex-shrink-0" />
-                    ) : (
-                      <FaChevronDown className="text-gray-400 text-sm flex-shrink-0" />
-                    )}
-                  </button>
-                  {expandedSections[writeupIdx] === i && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="px-6 pb-5"
-                    >
-                      <div className="text-gray-700 dark:text-gray-300 dark:font-[200] text-sm leading-relaxed whitespace-pre-line">
-                        {section.content}
-                      </div>
-                    </motion.div>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            {/* Tools Used */}
-            <div className="px-6 py-4 bg-gray-50 dark:bg-white/[0.02] border-t border-gray-100 dark:border-gray-800">
-              <p className="text-xs uppercase tracking-widest text-gray-400 mb-2">
-                Tools & Technologies
-              </p>
+            {/* CTAs */}
+            <div className="px-6 py-4 bg-gray-50 dark:bg-white/[0.02] border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
               <div className="flex gap-2 flex-wrap">
-                {writeup.tools.map((tool, i) => (
+                {writeup.tools.slice(0, 3).map((tool, i) => (
                   <span
                     key={i}
                     className="bg-gray-800 text-gray-50 font-serrat text-xs rounded-full px-3 py-1 dark:bg-gray-900"
@@ -125,7 +80,18 @@ const Writeups = () => {
                     {tool}
                   </span>
                 ))}
+                {writeup.tools.length > 3 && (
+                  <span className="bg-gray-200 text-gray-700 font-serrat text-xs rounded-full px-2 py-1 dark:bg-gray-800 dark:text-gray-400">
+                    +{writeup.tools.length - 3}
+                  </span>
+                )}
               </div>
+              <Link
+                href={`/cybersecurity/writeups/${(writeup as any).id}`}
+                className="group flex items-center gap-2 text-sm font-semibold text-cyan-700 dark:text-cyan-400 hover:text-cyan-900 dark:hover:text-cyan-300 transition-colors"
+              >
+                Read Report <FaArrowRightLong className="group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
           </motion.article>
         ))}
@@ -134,3 +100,4 @@ const Writeups = () => {
   );
 };
 export default Writeups;
+

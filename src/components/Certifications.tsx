@@ -1,6 +1,10 @@
+"use client";
 import { useState } from "react";
-import { Title } from "../components/main";
-import { certificationsData, educationData } from "../libs/data";
+import Title from "./Title";
+import certificationsJson from "../../content/certifications.json";
+import engineeringData from "../../content/engineering.json";
+const certificationsData = certificationsJson.certifications;
+const educationData = engineeringData.education;
 import { useScrollView } from "../libs/hooks";
 import { motion } from "framer-motion";
 import { FaGraduationCap, FaArrowUpRightFromSquare, FaEye } from "react-icons/fa6";
@@ -192,3 +196,4 @@ const Certifications = () => {
 };
 
 export default Certifications;
+

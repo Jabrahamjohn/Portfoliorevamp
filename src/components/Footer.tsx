@@ -1,3 +1,4 @@
+"use client";
 import { FaArrowUp, FaGithub, FaLinkedin } from "react-icons/fa6";
 import { motion } from "framer-motion";
 import ThemeSwitcher from "./ThemeSwitcher";
@@ -51,3 +52,4 @@ const Footer = () => {
   );
 };
 export default Footer;
+

@@ -1,5 +1,7 @@
-import { Title } from "../components/main";
-import { whySecurityFlow } from "../libs/data";
+"use client";
+import Title from "./Title";
+import cybersecurityData from "../../content/cybersecurity.json";
+const whySecurityFlow = cybersecurityData.whySecurity;
 import { useScrollView } from "../libs/hooks";
 import { motion } from "framer-motion";
 import { FaShieldHalved, FaNetworkWired } from "react-icons/fa6";
@@ -78,3 +80,4 @@ const WhySecuritySystems = () => {
 };
 
 export default WhySecuritySystems;
+

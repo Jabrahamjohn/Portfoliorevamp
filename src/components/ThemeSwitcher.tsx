@@ -1,3 +1,4 @@
+"use client";
 import { FaMoon } from 'react-icons/fa6';
 import { MdLightMode } from 'react-icons/md';
 import { useDarkModeCotext } from '../context/dark-mode-context';
@@ -17,3 +18,4 @@ const ThemeSwitcher = () => {
   );
 };
 export default ThemeSwitcher;
+

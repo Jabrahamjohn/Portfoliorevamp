@@ -1,3 +1,4 @@
+"use client";
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -6,29 +7,7 @@ import { navMenu } from "../libs/data";
 import { useActiveSectionContext } from "../context/avtive-section-context";
 import type { SectionNameType } from "../libs/types";
 import ThemeSwitcher from "./ThemeSwitcher";
-
-// Grouping navigation items for clean mobile/tablet layout
-const navCategories: {
-  category: string;
-  itemTitles: SectionNameType[];
-}[] = [
-  {
-    category: "Overview",
-    itemTitles: ["Home", "About", "Experience"],
-  },
-  {
-    category: "Methodology & Architecture",
-    itemTitles: ["Methodology", "Why Security", "Security Practice", "AJNETWORKS"],
-  },
-  {
-    category: "Evidence & Research",
-    itemTitles: ["Case Studies", "Lab Journal", "Writeups", "Certifications"],
-  },
-  {
-    category: "Contact",
-    itemTitles: ["Contact"],
-  },
-];
+import Link from "next/link";
 
 export const MobileNav = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -147,40 +126,31 @@ export const MobileNav = () => {
                     </div>
                   </div>
 
-                  {/* Categorized Links */}
-                  <div className="flex-1 space-y-6">
-                    {navCategories.map((cat, idx) => (
-                      <div key={idx} className="space-y-2">
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-green-600 dark:text-green-400">
-                          {cat.category}
-                        </h3>
-                        <div className="grid grid-cols-1 gap-1">
-                          {cat.itemTitles.map((title) => {
-                            const menuItem = navMenu.find((m) => m.title === title);
-                            if (!menuItem) return null;
-                            const isActive = activeSection === title;
-                            return (
-                              <a
-                                key={menuItem.id}
-                                href={menuItem.link}
-                                onClick={() => handleNavClick(title)}
-                                className={clsx(
-                                  "flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-all",
-                                  isActive
-                                    ? "bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-300 font-semibold border-l-4 border-green-600"
-                                    : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 hover:text-gray-950 dark:hover:text-white"
-                                )}
-                              >
-                                <span>{title}</span>
-                                {isActive && (
-                                  <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                                )}
-                              </a>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    ))}
+                  {/* Links */}
+                  <div className="flex-1 space-y-2">
+                    <div className="grid grid-cols-1 gap-1">
+                      {navMenu.map((menuItem) => {
+                        const isActive = activeSection === menuItem.title;
+                        return (
+                          <Link
+                            key={menuItem.id}
+                            href={menuItem.link}
+                            onClick={() => handleNavClick(menuItem.title as SectionNameType)}
+                            className={clsx(
+                              "flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-all",
+                              isActive
+                                ? "bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-300 font-semibold border-l-4 border-green-600"
+                                : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 hover:text-gray-950 dark:hover:text-white"
+                            )}
+                          >
+                            <span>{menuItem.title}</span>
+                            {isActive && (
+                              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                            )}
+                          </Link>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   {/* Drawer Footer */}
@@ -198,3 +168,4 @@ export const MobileNav = () => {
 };
 
 export default MobileNav;
+

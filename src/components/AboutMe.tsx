@@ -1,4 +1,5 @@
-import { Title } from "../components/main";
+"use client";
+import Title from "./Title";
 import { useScrollView } from "../libs/hooks";
 import { motion } from "framer-motion";
 
@@ -48,3 +49,4 @@ const AboutMe = () => {
   );
 };
 export default AboutMe;
+

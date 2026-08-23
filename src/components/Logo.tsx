@@ -1,3 +1,4 @@
+"use client";
 const Logo = () => {
   return (
     <a href="#" className="flex items-center gap-1 group focus:outline-none">
@@ -8,3 +9,4 @@ const Logo = () => {
   );
 };
 export default Logo;
+

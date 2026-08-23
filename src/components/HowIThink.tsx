@@ -1,5 +1,7 @@
-import { Title } from "../components/main";
-import { methodologyData } from "../libs/data";
+"use client";
+import Title from "./Title";
+import cybersecurityData from "../../content/cybersecurity.json";
+const methodologyData = cybersecurityData.methodology;
 import { useScrollView } from "../libs/hooks";
 import { motion } from "framer-motion";
 import {
@@ -82,3 +84,4 @@ const HowIThink = () => {
 };
 
 export default HowIThink;
+

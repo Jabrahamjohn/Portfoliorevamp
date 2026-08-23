@@ -1,16 +1,16 @@
-import projectImg1 from "../assets/logistics.png";
-import greenremedies from "../assets/greenremedies.png";
-import projectImg2 from "../assets/audiophile.png";
-import projectImg3 from "../assets/crappo.png";
-import projectImg4 from "../assets/foodex.png";
-import projectImg5 from "../assets/compressed/sirigurusinghsabha.png";
-import compressedImg1 from "../assets/compressed/logisticsBlur.jpg";
-import compressedImg2 from "../assets/compressed/audiophile.jpg";
-import compressedImg3 from "../assets/compressed/crappo.jpg";
-import compressedImg4 from "../assets/compressed/foodex.jpg";
-import compressedImg5 from "../assets/compressed/sirigurusinghsabha.png";
-import projectImg6 from "../assets/compressed/racnyali.png";
-import projectImg7 from "../assets/compressed/bli.png";
+const projectImg1 = "/assets/logistics.png";
+const greenremedies = "/assets/greenremedies.png";
+const projectImg2 = "/assets/audiophile.png";
+const projectImg3 = "/assets/crappo.png";
+const projectImg4 = "/assets/foodex.png";
+const projectImg5 = "/assets/compressed/sirigurusinghsabha.png";
+const compressedImg1 = "/assets/compressed/logisticsBlur.jpg";
+const compressedImg2 = "/assets/compressed/audiophile.jpg";
+const compressedImg3 = "/assets/compressed/crappo.jpg";
+const compressedImg4 = "/assets/compressed/foodex.jpg";
+const compressedImg5 = "/assets/compressed/sirigurusinghsabha.png";
+const projectImg6 = "/assets/compressed/racnyali.png";
+const projectImg7 = "/assets/compressed/bli.png";
 
 import type {
   ProjectData,
@@ -28,18 +28,11 @@ import type {
 // ─── Navigation ─────────────────────────────────────────────
 
 export const navMenu = [
-  { id: 1, title: "Home", link: "#" },
-  { id: 2, title: "About", link: "#founder" },
-  { id: 3, title: "Methodology", link: "#how-i-think" },
-  { id: 4, title: "Why Security", link: "#why-security" },
-  { id: 5, title: "Case Studies", link: "#case-studies" },
-  { id: 6, title: "Security Practice", link: "#security-practice" },
-  { id: 7, title: "Lab Journal", link: "#labs" },
-  { id: 8, title: "Writeups", link: "#writeups" },
-  { id: 9, title: "AJNETWORKS", link: "#ajnetworks" },
-  { id: 10, title: "Experience", link: "#timeline" },
-  { id: 11, title: "Certifications", link: "#certifications" },
-  { id: 12, title: "Contact", link: "#contact" },
+  { id: 1, title: "Home", link: "/" },
+  { id: 2, title: "Engineering", link: "/engineering" },
+  { id: 3, title: "Cybersecurity", link: "/cybersecurity" },
+  { id: 4, title: "AJNetworks", link: "/ajnetworks" },
+  { id: 5, title: "Certifications", link: "/certifications" },
 ] as const;
 
 // ─── SYSTEM 02: Methodology Data (How I Think) ──────────────────────────

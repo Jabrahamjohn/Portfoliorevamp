@@ -1,0 +1,333 @@
+{
+  "labs": [
+    {
+      "platform": "CyberShujaa",
+      "description": "Participating in the 30 Days to Hire Challenge — structured cybersecurity career development program covering practical skills, portfolio building, and interview preparation.",
+      "status": "Active"
+    },
+    {
+      "platform": "TryHackMe",
+      "description": "Hands-on cybersecurity training covering penetration testing fundamentals, network security, and defensive security concepts.",
+      "status": "Ongoing"
+    },
+    {
+      "platform": "Hack The Box",
+      "description": "Practical penetration testing labs and challenges for developing offensive and defensive security skills.",
+      "status": "Ongoing"
+    }
+  ],
+  "writeups": [
+    {
+      "id": "writeup-01",
+      "title": "Incident Report: PCAP Network Intrusion Analysis",
+      "date": "August 2026",
+      "category": "Network Security & Incident Response",
+      "summary": "A technical incident report detailing a multi-stage intrusion involving a malicious ZIP archive, first-stage command-and-control, and Cobalt Strike deployment.",
+      "sections": [
+        {
+          "heading": "Executive Summary",
+          "content": "A user Eric was subjected to a phishing email leading to a compromised workstation. The multi-stage intrusion began with the download of a malicious ZIP archive from an external server (attirenepal.com), followed by a burst of TLS connections to three additional external domains (finejewels.com.au, thietbiagt.com, new.americold.com) used to stage further malicious files, then check-in traffic to a first-stage command-and-control (C2) domain, and culminating in the deployment of two Cobalt Strike C2 request. These Cobalt Strike IP addresses used during this session were independently confirmed as known C2 infrastructure via VirusTotal community intelligence. This workstation represents a full macro-to-C2 compromise chain and, if left unmitigated, would have given the attacker persistent remote access to the host."
+        },
+        {
+          "heading": "Scope & Objective",
+          "content": "• Data source analyzed: carnage.pcap\n• Tools used: Wireshark (Follow TCP Stream, Conversations, TLS/HTTP filters), VirusTotal Community\n• Objective: Identify the delivery mechanism, first-stage C2 channel, and Cobalt Strike infrastructure used in the intrusion, extract IOCs, map behavior to MITRE ATT&CK."
+        },
+        {
+          "heading": "Technical Findings",
+          "content": "1. Initial Access / Delivery: The victim host retrieved a ZIP archive from an external server containing a malicious document (chart-1530076591.xls).\n2. First-Stage C2 Channel: Shortly after, the host began issuing regular HTTP POST requests to maldivehost.net, consistent with a shell script used for periodic C2 check-ins.\n3. Cobalt Strike Deployment: Traffic pivoted to two additional external hosts, confirmed as active Cobalt Strike C2 servers (survmeter.live, securitybusinpuff.com).\n4. Secondary Malicious File Downloads: The host established TLS connections to three additional external domains confirmed as involved in malicious file download activity.\n5. Workstation I.P Scanning: The malware identified the compromised machine via api.ipify.org and attempted to spread spam using an SMTP connection to 185.125.204.174:8080."
+        },
+        {
+          "heading": "Impact Assessment",
+          "content": "The identification of live, confirmed Cobalt Strike traffic indicates that the attacker had created an active command channel to the host. Cobalt Strike is often employed for post-exploitation activities, including credential harvesting, lateral movement, and the staging of ransomware or additional payloads. The 12-minute delay between the initial execution of the document and the full Cobalt Strike suggests a swift, likely automated staging chain instead of manual hands-on-keyboard actions at this point in the capture."
+        },
+        {
+          "heading": "Recommendations",
+          "content": "1. Immediate: Immediately block all identified C2 IPs/domains at the perimeter firewall and DNS resolver.\n2. Short-term: Alert on HTTP requests where the Host header does not match the IP's identity.\n3. Long-term: Restrict execution of macros in Office documents originating from the internet, and sandbox all attachments containing Macro Office files before delivery to end users. Mandatory training on unsolicited document downloads from unknown sources."
+        }
+      ],
+      "tools": [
+        "Wireshark",
+        "Network Analysis",
+        "Splunk (SIEM)",
+        "Wireshark / PCAP Analysis",
+        "Network Miner",
+        "Brim",
+        "OSINT",
+        "Incident Response"
+      ],
+      "relatedProject": "TryHackMe Carnage",
+      "pdfUrl": "/writeups/Carnage-Incident-Report.md"
+    },
+    {
+      "id": "writeup-02",
+      "title": "Security Hardening & Governance Controls in the SGSS Medical Fund Portal",
+      "date": "August 2026",
+      "category": "Application Security & Governance",
+      "summary": "A technical writeup examining the security architecture, governance controls, and hardening measures implemented in a production medical fund management system.",
+      "sections": [
+        {
+          "heading": "Context",
+          "content": "The SGSS Medical Fund Portal is a production system built for a community organization to manage medical claims, member contributions, and committee governance. The system replaced manual paper-based workflows that were vulnerable to fraud, accountability gaps, and inconsistent decision-making. It serves real users with real financial transactions, making security a first-order concern rather than an afterthought."
+        },
+        {
+          "heading": "Security Problem",
+          "content": "The system handles sensitive financial data (member contributions, claim payouts, fund balances) and governance decisions (committee approvals, member admissions). Key risks identified:\n\n• Unauthorized access to financial operations\n• Self-approval of claims by committee members (governance breach)\n• Inconsistent claim lifecycle transitions bypassing required approvals\n• Lack of accountability for administrative decisions\n• Missing audit trail for financial transactions\n• Context confusion between member and committee operations"
+        },
+        {
+          "heading": "Threat / Risk Analysis",
+          "content": "The threat model considered:\n\n• Insider threats: Committee members approving their own claims or accessing unauthorized data\n• Privilege escalation: Members accessing committee-level operations through direct URL manipulation\n• State manipulation: Claims bypassing required governance workflow steps\n• Financial integrity: Duplicate payment submissions or unauthorized fund disbursements\n• Audit gaps: Actions taken without traceable accountability"
+        },
+        {
+          "heading": "Architecture",
+          "content": "The system uses a Django REST Framework backend with a React TypeScript frontend. PostgreSQL handles persistent storage. The architecture enforces security at multiple layers:\n\n• Backend: Django permission classes, django-fsm state machines, custom governance guards\n• API: Token-based authentication, role-based serializers, context-aware viewsets\n• Frontend: Mode-based UI rendering, route guards, context isolation\n• Database: Row-level permission checks, immutable audit log table"
+        },
+        {
+          "heading": "Security Controls Implemented",
+          "content": "Mode-Based Access Control (MBAC)\nThe system enforces strict context separation between four operational modes: Member, Committee, Admin, and System. Each mode has its own navigation, permitted actions, and API scope. A user operating in Member mode cannot access Committee operations even if they hold committee-level permissions — they must explicitly switch context, creating a clear audit signal.\n\nClaim Lifecycle State Machine (django-fsm)\nAll claims follow a rigid, programmatically enforced lifecycle: Draft → Submitted → Under Review → Approved/Rejected → Paid/Appealed. Transitions are guarded by permission checks and cannot be bypassed. Invalid state transitions (e.g., jumping from Draft to Paid) are structurally impossible.\n\nGovernance Guards\nHard-coded backend protections prevent self-approval (a committee member cannot approve their own claim), enforce quorum requirements for financial decisions, and validate that the adjudicating user has the correct committee role.\n\nImmutable Audit Log (GovernanceAuditLog)\nEvery state change, financial transaction, and governance decision is recorded in an append-only audit log with: timestamp, acting user, action type, previous state, new state, and contextual metadata. This log cannot be modified or deleted through the application."
+        },
+        {
+          "heading": "Access Control Deep Dive",
+          "content": "Roles and permissions are handled through Django's permission framework extended with custom committee-specific permissions:\n\n• Members: Can submit claims, view own contribution history, download statements\n• Committee Members: Can review claims, vote on approvals, view fund summaries\n• Treasurer: Additional permissions for payment processing and financial reconciliation\n• Admin: System configuration, user management, audit log access\n\nEach API endpoint validates both the user's role AND their current operating context (mode). Route-level guards on the frontend prevent direct URL access to unauthorized sections, but all enforcement is duplicated on the backend — the frontend is treated as an untrusted client."
+        },
+        {
+          "heading": "Remediation & Hardening",
+          "content": "During development, several security weaknesses were identified and addressed:\n\n• CSRF token handling was hardened for all state-changing API requests\n• Frontend governance guards were synchronized with backend enforcement to prevent UI/backend drift\n• Duplicate payment submission prevention was implemented\n• Role-based verification restrictions were tightened\n• Committee reconciliation workflows were enhanced with notification deep-linking\n• Financial transparency features (share capital exposure, KPI dashboard) were added to support governance oversight"
+        },
+        {
+          "heading": "Validation",
+          "content": "Security controls were validated through:\n\n• Automated Django test suites verifying governance rule enforcement\n• React component tests verifying mode-based UI isolation\n• Manual testing of privilege escalation scenarios (direct URL access, API manipulation)\n• Verification that self-approval is blocked at both frontend and backend layers\n• Audit log completeness checks ensuring all state transitions are recorded"
+        },
+        {
+          "heading": "Lessons Learned",
+          "content": "1. Security enforcement must be duplicated at every layer — frontend guards are UX, not security\n2. State machines (django-fsm) transform business rules from \"guidelines\" into structurally enforced constraints\n3. Audit logging should be designed as immutable from day one — retrofitting is far more complex\n4. Mode-based access control prevents the most common governance breach: context confusion\n5. Financial systems require explicit anti-patterns (no self-approval, no duplicate payments) to be coded as hard guards, not soft warnings"
+        }
+      ],
+      "tools": [
+        "Django",
+        "Django REST Framework",
+        "django-fsm",
+        "React",
+        "TypeScript",
+        "PostgreSQL"
+      ],
+      "relatedProject": "SGSS Medical Fund Portal"
+    },
+    {
+      "id": "windows-server-2016-compromise",
+      "title": "Incident Response Report: Windows Server 2016 Compromise & Host Forensics",
+      "date": "August 2026",
+      "category": "Incident Response & Host Forensics",
+      "summary": "A comprehensive forensic investigation and step-by-step incident response report analyzing a compromised Windows Server 2016 endpoint. Covers web shell delivery, privilege escalation, credential dumping with Mimikatz, persistent registry run keys, backdoor scheduled tasks, Sigma detection logic, and clean vs. rebuild decision analysis.",
+      "pdfUrl": "/writeups/Investigating-Windows-Incident-Report.md",
+      "sections": [
+        {
+          "heading": "1. Executive Summary",
+          "content": "On March 2, 2019, an unauthorized intrusion was detected and investigated on a production Windows Server 2016 system.\n\nThe adversary successfully achieved initial access by uploading an unauthorized Java Server Pages (.jsp) web shell to the Internet Information Services (IIS) web server root. Following initial access, the attacker escalated privileges by illicitly granting local Administrator rights to unauthorized accounts (Jenny and Guest), dumped stored operating system credentials using Mimikatz, and established multi-layered persistence across system reboots via a rogue registry Run key and an automated scheduled task (Clean file system). Furthermore, the threat actor modified the Windows Firewall to expose local port 1337 and altered local DNS resolution (hosts file) to redirect legitimate traffic.\n\nAll malicious artifacts, persistence mechanisms, and rogue permissions were systematically identified, isolated, and documented. Based on the depth of compromise—specifically administrative credential dumping and kernel/subsystem modifications—the forensic recommendation mandates a complete rebuild and redeployment of the endpoint from an immutable baseline rather than a superficial cleanup."
+        },
+        {
+          "heading": "2. Scope & Data Sources: Capabilities & Limitations",
+          "content": "The scope of this investigation encompassed all forensic host artifacts on the compromised Windows Server 2016 system.\n\n| Data Source / Artifact | What It Provided (Capabilities) | What It Could Not Provide (Limitations) |\n|---|---|---|\n| Windows Security Event Logs (Security.evtx) | Specific event timestamps for special privilege logons (Event ID 4672) and user logon tracking. | Could not capture full command payloads or memory-only script execution due to disabled process creation auditing (Event ID 4688). |\n| Windows Registry (HKLM Hive) | Persisted startup run keys (HKLM\\...\\Run), binary arguments, and registry key creation timestamps. | Cannot reflect volatile in-memory processes or temporary socket sessions terminated prior to analysis. |\n| File System Artifacts (C:\\inetpub, C:\\temp, C:\\Windows) | Web shell payloads (.jsp), dropped credential harvesting tools (mimikatz), and backdoor PowerShell scripts (nc.ps1). | Could not recover anti-forensic temporary files wiped without forensic unallocated space file-carving. |\n| Task Scheduler (Taskschd.msc) | Identification of recurring scheduled triggers, daily task names (Clean file system), and executed binaries. | Cannot detect in-memory scheduled tasks executed via direct API hooking. |\n| Windows Firewall with Advanced Security | Detection of unauthorized inbound port openings (Port 1337). | Does not record historical network bandwidth volume or packet captures of past communication. |\n| Local Account Management (SAM / net) | Group memberships (Guest and Jenny in Administrators), user metadata, and last logon timestamps. | Does not record remote IP origins for local console sessions without corresponding RDP event channels. |\n| Local DNS Resolver (hosts file) | Evidence of DNS poisoning and hardcoded Command-and-Control (C2) IP mappings. | Does not capture active DNS queries resolved prior to hosts file modification. |"
+        },
+        {
+          "heading": "3. Chronological Incident Timeline",
+          "content": "All timestamps reflect the local system clock recorded during the forensic investigation on March 2, 2019:\n\n- **2019-03-02 [Initial Access]**: Unknown Time — Attacker uploads rogue web shell (`.jsp`) to `C:\\inetpub\\wwwroot`.\n- **2019-03-02 [Privilege Escalation]**: 04:04:49 PM — Windows Security Event Log records Event ID 4672 (*Special privileges assigned to new logon*).\n- **2019-03-02 [Account Tampering]**: Post-04:04 PM — `Guest` and `Jenny` accounts added to Local Administrators group.\n- **2019-03-02 [Persistence Hook 1]**: Post-04:04 PM — Registry Run Key created at `HKLM\\...\\Run\\Update` pointing outbound to `10.34.2.3`.\n- **2019-03-02 [Persistence Hook 2]**: Post-04:04 PM — Scheduled Task created (`Clean file system`) configured to execute `C:\\temp\\nc.ps1` daily.\n- **2019-03-02 [Credential Access]**: Post-04:04 PM — `mimikatz.exe` dropped and executed in `C:\\temp\\` for LSASS memory credential harvesting.\n- **2019-03-02 [Network Tampering]**: Post-04:04 PM — `hosts` file modified with C2 `76.32.97.132` and DNS poisoning of `google.com`; Windows Firewall rule opened for inbound TCP Port `1337`.\n- **2019-03-02 [Legitimate Logon]**: 05:48:32 PM — Legitimate user `John` logs in for scheduled support activity.\n- **2019-03-02 [Final Interactive Session]**: Post-05:48 PM — Account `Jenny` records final active interactive session on the compromised host."
+        },
+        {
+          "heading": "4. Step-by-Step Forensic Investigation & Process Flow",
+          "content": "### Phase 1: Environment Baseline & Account Enumeration\n\n#### Step 1.1: System Identification\nTo establish operating system architecture, build, and patch level:\n```cmd\nsysteminfo\n```\n- **Evidence Found:** Windows Server 2016 Datacenter (OS Version: 10.0.14393).\n\n#### Step 1.2: User Account Analysis & Logon History\nTo identify active users, account status, and last authentication times:\n```cmd\nnet user\nnet user Administrator\nnet user john\nnet user jenny\n```\n- **Findings:**\n  - User `john` last logged in on `03/02/2019 5:48:32 PM`.\n  - User `jenny` recorded the most recent active logon session on the compromised host.\n\n#### Step 1.3: Dead End / Eliminated Hypothesis #1 (User 'John' Investigation)\n- **Hypothesis:** Initial suspicion held that user `john` was the compromised entry account due to his recent logon on the compromise date.\n- **Elimination & Verification:** Analysis of Windows Security Event Logs for failed logon events (`Event ID 4625`) and password age revealed John's password had not changed and his logon was consistent with normal administrative support activity post-compromise. John was eliminated as the adversary vector.\n\n---\n\n### Phase 2: Web Server Root & Initial Compromise Vector\n\n#### Step 2.1: Web Directory Triage\nBecause Windows Server 2016 frequently hosts web services (IIS), the default web root directory was inspected for unauthorized file uploads:\n```powershell\nGet-ChildItem -Path \"C:\\inetpub\\wwwroot\" -Recurse | Select-Object FullName, CreationTime, LastWriteTime\n```\n- **Evidence Found:** An unauthorized web shell with a `.jsp` extension was discovered in `C:\\inetpub\\wwwroot\\`.\n- **Conclusion:** The web application permitted arbitrary or unvalidated file uploads, allowing the adversary to place a server-side executable script and execute remote system commands.\n\n#### Step 2.2: Dead End / Eliminated Hypothesis #2 (Apache/PHP Vector)\n- **Hypothesis:** Suspected a secondary web vector via Apache Tomcat or XAMPP PHP services.\n- **Elimination & Verification:** Checked `C:\\xampp` and `C:\\Program Files\\Apache`—no services existed. The compromise was strictly confined to the native IIS/Java web endpoint.\n\n---\n\n### Phase 3: Privilege Escalation & Credential Harvesting\n\n#### Step 3.1: Local Group Membership Audit\nTo verify which accounts held elevated rights:\n```cmd\nnet localgroup administrators\n```\n- **Evidence Found:** Beyond the default `Administrator`, both `Jenny` and `Guest` had been added to the local `Administrators` group. Adding the `Guest` account to administrators is a severe anomaly indicating intentional backdoor privilege assignment.\n\n#### Step 3.2: Security Event Log Analysis for Privilege Assignment\nTo pinpoint the exact timestamp when administrative privileges were first granted to the new logon session:\n```powershell\nGet-WinEvent -FilterHashtable @{LogName='Security'; Id=4672} | Select-Object TimeCreated, Message | Format-List\n```\n- **Evidence Found:** Event ID 4672 (*Special privileges assigned to new logon*) occurred at `03/02/2019 4:04:49 PM`, establishing the precise moment of privilege elevation.\n\n#### Step 3.3: Staging Directory & Credential Extraction Tools\nInspecting known temporary and staging directories for post-exploitation binaries:\n```cmd\ndir C:\\temp /a\n```\n- **Evidence Found:** `mimikatz.exe` was present in `C:\\temp\\`.\n- **Conclusion:** The adversary executed Mimikatz with administrative privileges to dump cleartext credentials and NTLM hashes directly from the LSASS process memory.\n\n---\n\n### Phase 4: Network Tampering, DNS Poisoning & Firewall Manipulation\n\n#### Step 4.1: Host DNS Resolution Integrity\nTo inspect if local DNS resolution had been hijacked:\n```cmd\ntype C:\\Windows\\System32\\drivers\\etc\\hosts\n```\n- **Evidence Found:**\n  - External Command & Control (C2) server IP: `76.32.97.132`.\n  - DNS Poisoning: An entry mapped `google.com` directly to an attacker-controlled IP address, allowing credential interception or fake authentication portals.\n\n#### Step 4.2: Firewall Inbound Rule Inspection\nTo identify newly opened attack surface:\n```cmd\nnetsh advfirewall firewall show rule name=all dir=in\n```\nOr via PowerShell:\n```powershell\nGet-NetFirewallRule -Direction Inbound -Enabled True | Get-NetFirewallPortFilter | Where-Object {$_.LocalPort -ne 'Any'}\n```\n- **Evidence Found:** A rogue inbound firewall rule explicitly permitted incoming connections on TCP Port `1337`."
+        },
+        {
+          "heading": "5. Persistence Mechanisms Analysis",
+          "content": "The adversary established redundant persistence mechanisms to guarantee access across server reboots and credential rotations:\n\n### Mechanism 1: Registry Auto-Start Execution\n- **Registry Path:** `HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run`\n- **Command to Verify:**\n```powershell\nGet-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\"\n```\n- **Finding:** A rogue value named `Update` was created with a timestamp matching `03/02/2019`. When any user logs in, this key forces an automated outbound network connection to internal IP `10.34.2.3`.\n\n### Mechanism 2: Rogue Scheduled Task\n- **Task Name:** `Clean file system` (Deceptive naming convention to evade manual review)\n- **Command to Verify:**\n```cmd\nschtasks /query /tn \"Clean file system\" /fo LIST /v\n```\n- **Action & Script:** Configured to run daily, executing `C:\\temp\\nc.ps1`.\n- **Script Content Analysis:**\n```powershell\nGet-Content -Path \"C:\\temp\\nc.ps1\"\n```\n- **Finding:** The PowerShell script is a Netcat-like network listener configured to bind locally to port `1348`, providing an automated daily backdoor shell."
+        },
+        {
+          "heading": "6. Comprehensive Indicators of Compromise (IoCs)",
+          "content": "| IoC Category | Indicator Value | Threat Context & Description | Action Required |\n|---|---|---|---|\n| IPv4 (External C2) | 76.32.97.132 | Threat actor primary external C2 server in hosts file. | Block at perimeter firewall and SIEM watch list. |\n| IPv4 (Internal Staging) | 10.34.2.3 | Internal IP destination in Registry Run\\Update key. | Isolate and investigate endpoint for lateral movement. |\n| File Path / Web Shell | C:\\inetpub\\wwwroot\\*.jsp | Malicious web shell uploaded via web application. | Quarantine and submit for binary reverse engineering. |\n| File Path / Backdoor | C:\\temp\\nc.ps1 | PowerShell listener backdoor executed by Scheduled Task. | Delete and inspect script execution logs. |\n| File Path / Tool | C:\\temp\\mimikatz.exe | Credential harvesting tool used for LSASS memory dumping. | Quarantine, compute SHA256, hunt enterprise-wide. |\n| Registry Run Key | HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Update | Registry startup persistence hook. | Delete key from registry hive. |\n| Scheduled Task | Clean file system | Daily execution trigger for nc.ps1. | Delete task via schtasks /delete. |\n| Network Port (Local) | TCP 1348 | Backdoor listening port spawned by nc.ps1. | Terminate listening PID, block inbound traffic. |\n| Network Port (Inbound) | TCP 1337 | Unauthorized port opened via Windows Firewall rule. | Delete rogue firewall rule. |\n| Poisoned Domain | google.com -> Attacker IP | Malicious DNS redirection entry in hosts file. | Restore clean baseline hosts file. |\n| Compromised Account | Guest | Unauthorized addition to Local Administrators group. | Remove from Administrators, disable account. |\n| Compromised Account | Jenny | Unauthorized addition to Local Administrators group. | Revoke admin rights, reset credentials. |"
+        },
+        {
+          "heading": "7. Containment, Detection Engineering & Strategic Recommendations",
+          "content": "### Immediate Containment Checklist (First 60 Minutes)\n1. **Network Isolation:** Disconnect the host from the internal production VLAN to halt C2 beacons to `76.32.97.132` and prevent lateral scans to `10.34.2.3`.\n2. **Account Remediation:**\n   - Immediately disable the `Guest` account: `net user Guest /active:no`.\n   - Remove `Guest` and `Jenny` from Administrators: `net localgroup administrators Guest /delete` & `net localgroup administrators jenny /delete`.\n   - Force domain-wide password and Kerberos Golden Ticket / krbtgt resets due to verified Mimikatz execution.\n3. **Artifact Neutralization:**\n   - Delete rogue scheduled task: `schtasks /delete /tn \"Clean file system\" /f`.\n   - Delete registry persistence key: `Remove-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\" -Name \"Update\"`.\n   - Delete rogue inbound firewall rule: `netsh advfirewall firewall delete rule name=all protocol=tcp localport=1337`.\n   - Restore `C:\\Windows\\System32\\drivers\\etc\\hosts` to default clean state.\n\n---\n\n### Concrete Detection Engineering Logic (Sigma Rule)\n```yaml\ntitle: Suspicious Persistence via Run Key or Temp Scheduled Task\nstatus: production\ndescription: Detects creation of registry Run keys targeting raw IP addresses or scheduled tasks executing scripts from temporary directories.\nlogsource:\n    category: process_creation\n    product: windows\ndetection:\n    selection_registry:\n        EventID: 13\n        TargetObject|contains: 'SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run'\n    selection_task:\n        EventID: 4698\n        TaskContent|contains:\n            - 'C:\\temp\\'\n            - 'C:\\Users\\Public\\'\n            - 'powershell.exe'\n    selection_mimikatz:\n        EventID: 4688\n        CommandLine|contains:\n            - 'sekurlsa::logonpasswords'\n            - 'lsadump::sam'\n            - 'mimikatz'\n    condition: selection_registry or selection_task or selection_mimikatz\nfalsepositives:\n    - Legitimate administrative maintenance scripts (rare in C:\\temp)\nlevel: critical\n```\n\n---\n\n### The Critical Decision: Clean vs. Rebuild Analysis\n> **Definitive Incident Response Verdict:** MANDATORY HOST REBUILD (Re-image from Clean Golden Image)\n\n#### Technical Justification:\n1. **LSASS Credential Compromise:** The adversary executed Mimikatz with full administrative privileges. In a Windows environment, once LSASS memory is dumped, all interactive user hashes, Kerberos tickets, and local admin passwords are compromised. Cleaning individual files does not guarantee that in-memory backdoors or harvested credentials are not already weaponized across the domain.\n2. **Kernel & Subsystem Tampering:** The adversary modified fundamental OS components: the Local Security Authority (SAM groups), the TCP/IP stack (hosts file), the firewall subsystem, and the Windows Registry.\n3. **High Risk of Undetected Persistence:** When an attacker establishes multiple persistent backdoors (Registry + Scheduled Task + Web Shell), there is a statistical probability of hidden secondary hooks (such as WMI Event Subscriptions, rogue service DLLs, or compromised COM objects) that evade manual triage.\n4. **Enterprise Risk vs. Cost:** Re-imaging a standardized Windows Server 2016 VM from an automated, immutable infrastructure-as-code (IaC) pipeline takes under 30 minutes and guarantees zero adversary dwell time. Attempting to manually \"clean\" an administratively compromised host leaves residual existential risk for the enterprise."
+        },
+        {
+          "heading": "8. AI Transparency & Verification",
+          "content": "- **AI Assistance Disclosure:** In compliance with professional engineering transparency standards, this report was authored and structured from original TryHackMe forensic investigation notes with the collaborative assistance of an AI engineering agent.\n- **Evidence Verification:** All commands, registry locations, event IDs, and IoCs were tested and validated directly against the live target host environment."
+        }
+      ],
+      "tools": [
+        "Windows Event Viewer",
+        "Registry Editor",
+        "Task Scheduler",
+        "Windows Firewall",
+        "PowerShell",
+        "Sysinternals",
+        "Mimikatz Analysis",
+        "Incident Response"
+      ],
+      "relatedProject": "TryHackMe Investigating Windows"
+    }
+  ],
+  "methodology": [
+    {
+      "stepNumber": "01",
+      "name": "Discover",
+      "summary": "Business Problem & Risk Assessment",
+      "details": "Understand the organizational problem, target users, operational constraints, regulatory compliance requirements, technical environment, and potential threat vectors before proposing solutions.",
+      "iconName": "Search"
+    },
+    {
+      "stepNumber": "02",
+      "name": "Architect",
+      "summary": "System & Governance Design",
+      "details": "Design resilient application architecture, cloud/server infrastructure, API boundary contracts, role-based access control policies, data schemas, and immutable audit logs.",
+      "iconName": "DraftingCompass"
+    },
+    {
+      "stepNumber": "03",
+      "name": "Build",
+      "summary": "Engineering & Implementation",
+      "details": "Develop robust solutions using modern engineering practices, clean code standards, typed interfaces (Django DRF, React, TypeScript, PostgreSQL), and deterministic tooling.",
+      "iconName": "Code"
+    },
+    {
+      "stepNumber": "04",
+      "name": "Secure",
+      "summary": "Controls, Auditing & Hardening",
+      "details": "Integrate programmatic security guards, state machine transition enforcement (django-fsm), authentication, authorization, session controls, and vulnerability remediation.",
+      "iconName": "ShieldCheck"
+    },
+    {
+      "stepNumber": "05",
+      "name": "Deploy",
+      "summary": "Production Release & Pipeline Operations",
+      "details": "Deploy applications to controlled production environments utilizing Nginx reverse proxies, SSL/TLS encryption, DNS management, and server hardening controls.",
+      "iconName": "Server"
+    },
+    {
+      "stepNumber": "06",
+      "name": "Support",
+      "summary": "Monitoring, Scalability & Continuous Defense",
+      "details": "Continuously monitor infrastructure, conduct periodic security audits, maintain system uptime, analyze operational logs, and scale features securely as organizations grow.",
+      "iconName": "Activity"
+    }
+  ],
+  "whySecurity": [
+    {
+      "step": "01",
+      "title": "HOW THE SYSTEM WAS BUILT",
+      "desc": "Understanding source code, frameworks, and database structures."
+    },
+    {
+      "step": "02",
+      "title": "HOW COMPONENTS CONNECT",
+      "desc": "Mapping API boundaries, network protocols, and service integrations."
+    },
+    {
+      "step": "03",
+      "title": "WHERE TRUST EXISTS",
+      "desc": "Identifying implicit assumptions, session boundaries, and privilege models."
+    },
+    {
+      "step": "04",
+      "title": "WHERE CONTROLS CAN FAIL",
+      "desc": "Pinpointing state bypasses, governance loopholes, and unvalidated inputs."
+    },
+    {
+      "step": "05",
+      "title": "WHAT THE BUSINESS RISK IS",
+      "desc": "Quantifying financial loss, data compromise, and operational impact."
+    },
+    {
+      "step": "06",
+      "title": "HOW THE SYSTEM CAN BE IMPROVED",
+      "desc": "Engineering programmatic guards, immutability, and defense-in-depth."
+    }
+  ],
+  "practice": [
+    {
+      "title": "Security Analysis & Assessment",
+      "items": [
+        "Vulnerability Assessment & Penetration Testing",
+        "Network Security Architecture & Auditing",
+        "Access Control & IAM Governance (MBAC / RBAC)",
+        "Compliance-Aware Systems Design",
+        "Incident Analysis & Threat Identification",
+        "Security Controls Verification",
+        "Secure Software Development Lifecycle (SSDLC)",
+        "Risk Mitigation & Threat Modeling"
+      ]
+    },
+    {
+      "title": "Security Engineering & Systems Hardening",
+      "items": [
+        "Secure Application Architecture (Django / React)",
+        "Authentication & Session Hardening",
+        "Programmatic State Machine Transition Enforcement",
+        "Immutable Governance & Transaction Audit Logging",
+        "Linux Server Administration & Hardening",
+        "Nginx Reverse Proxy & Firewall Configuration",
+        "Intune Autopilot & Endpoint Identity Management",
+        "Public Key Infrastructure (PKI) & TLS Encryption"
+      ]
+    }
+  ],
+  "journal": [
+    {
+      "id": "lab-01",
+      "title": "Network Reconnaissance & Vulnerability Assessment",
+      "date": "August 2026",
+      "category": "Vulnerability Assessment",
+      "objective": "Identify open ports, running services, and misconfigurations on a simulated target environment.",
+      "environment": "CyberShujaa Practical Lab Network",
+      "tools": [
+        "Nmap",
+        "Wireshark",
+        "OpenVAS",
+        "Metasploit"
+      ],
+      "evidence": "Scan logs, packet capture files (.pcap), and structured risk assessment report.",
+      "analysis": "Executed SYN stealth scans to map network topology. Discovered unpatched service versions and insecure cleartext protocol usage.",
+      "findings": "Identified outdated service ports vulnerable to remote code execution and unencrypted credentials on HTTP endpoints.",
+      "recommendation": "Enforce TLS 1.3 encryption across all internal services, restrict unused ports with firewall rules, and apply security patches.",
+      "lessonsLearned": "Automated vulnerability scanners produce false positives — manual verification with Nmap and manual inspection is essential."
+    },
+    {
+      "id": "lab-02",
+      "title": "Access Control & State Machine Hardening in Web Applications",
+      "date": "July 2026",
+      "category": "Application Security",
+      "objective": "Prevent privilege escalation and illegal state jumps in multi-role governance workflows.",
+      "environment": "Django DRF & PostgreSQL Test Environment",
+      "tools": [
+        "Python",
+        "Django",
+        "django-fsm",
+        "Postman",
+        "Burp Suite"
+      ],
+      "evidence": "Automated Django test suite output and HTTP request logs attempting direct endpoint parameter tampering.",
+      "analysis": "Simulated self-approval attacks where a committee user attempts to approve their own claim payout via direct API parameter modification.",
+      "findings": "Unprotected API endpoints relying solely on frontend state could be manipulated. Backend state machine guards successfully blocked illegal state jumps.",
+      "recommendation": "Implement django-fsm state machine transitions with explicit backend governance guards enforcing context isolation.",
+      "lessonsLearned": "Frontend access controls are user experience enhancements, not security boundaries — backend enforcement is mandatory."
+    },
+    {
+      "id": "lab-03",
+      "title": "Linux Server Hardening & Nginx Reverse Proxy Configuration",
+      "date": "May 2026",
+      "category": "Network Security",
+      "objective": "Harden Ubuntu Linux server instance and configure secure Nginx reverse proxy with TLS/SSL encryption.",
+      "environment": "Linux VM (Ubuntu Server) / Nginx / Cloudflare",
+      "tools": [
+        "UFW Firewall",
+        "Nginx",
+        "Certbot",
+        "OpenSSH"
+      ],
+      "evidence": "SSLLabs A+ rating verification and hardened sshd_config file.",
+      "analysis": "Configured UFW firewall rules permitting only 80, 443, and non-standard SSH ports. Disabled SSH root login and password authentication in favor of ED25519 SSH keys.",
+      "findings": "Default Linux server deployments expose vulnerable default ports and weak SSH cipher suites.",
+      "recommendation": "Apply baseline security benchmarks (CIS Level 1), restrict SSH to key-based auth, and implement rate limiting on web servers.",
+      "lessonsLearned": "Default configurations favor compatibility over security. Hardening must be applied immediately upon provisioning."
+    }
+  ]
+}
