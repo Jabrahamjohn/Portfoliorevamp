@@ -85,7 +85,7 @@ const SingleProject = (project: ProjectData) => {
         scale: scaleProgress,
         opacity: opacityProgress,
       }}
-      className={`group flex flex-col relative w-full h-fit rounded-xl border shadow-lg shadow-black/10 overflow-hidden transition-all ${
+      className={`group flex flex-col relative w-full min-w-0 h-fit rounded-xl border shadow-lg shadow-black/10 overflow-hidden transition-all ${
         isSecurity
           ? "bg-gradient-to-br from-gray-100 to-cyan-50/50 border-cyan-200/60 hover:border-cyan-300 dark:from-gray-900 dark:to-cyan-950/30 dark:border-cyan-800/40 dark:hover:border-cyan-700/60"
           : "bg-gray-200 border-black/10 hover:bg-gray-300 dark:bg-white/10 dark:hover:bg-white/15"
