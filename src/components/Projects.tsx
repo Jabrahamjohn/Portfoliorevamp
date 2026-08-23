@@ -33,7 +33,7 @@ const Projects = () => {
           <h3 className="text-sm font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-400 mb-6">
             Security &amp; Cybersecurity
           </h3>
-          <div className="flex flex-col gap-7 sm:gap-10">
+          <div className="relative w-full flex flex-col gap-7 sm:gap-10">
             {securityProjects.map((project, i) => (
               <React.Fragment key={i}>
                 <SingleProject {...project} />
@@ -49,7 +49,7 @@ const Projects = () => {
           <h3 className="text-sm font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-6">
             Professional Engineering
           </h3>
-          <div className="flex flex-col gap-7 sm:gap-10">
+          <div className="relative w-full flex flex-col gap-7 sm:gap-10">
             {professionalProjects.map((project, i) => (
               <React.Fragment key={i}>
                 <SingleProject {...project} />
@@ -65,7 +65,7 @@ const Projects = () => {
           <h3 className="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-6">
             Development Demonstrations
           </h3>
-          <div className="flex flex-col gap-7 sm:gap-10">
+          <div className="relative w-full flex flex-col gap-7 sm:gap-10">
             {demoProjects.map((project, i) => (
               <React.Fragment key={i}>
                 <SingleProject {...project} />
