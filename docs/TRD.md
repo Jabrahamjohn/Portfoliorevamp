@@ -25,3 +25,7 @@
 - **Static Build:** `npm run build` generates 15 static HTML routes.
 - **Type Checking:** `npx tsc --noEmit` validates clean TypeScript code.
 - **Runtime Standards:** Zero unhandled promise rejections, zero console errors.
+
+## 5. Deployment Configuration
+- **Vercel Manifest:** `vercel.json` with `"framework": "nextjs"` to explicitly instruct the Vercel build pipeline to deploy the native `.next` output.
+
