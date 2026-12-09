@@ -2,7 +2,7 @@
 
 ## 1. Technology Stack
 - **Framework:** Next.js 16.3+ (App Router architecture with Turbopack bundler)
-- **Runtime:** Node.js 20+
+- **Runtime:** Node.js 24.x (enforced by `package.json`; Vercel adopts it on the next deployment)
 - **Language:** TypeScript 5.x (Strict type safety)
 - **Styling:** Tailwind CSS 3.4+ & Vanilla CSS with CSS custom properties for dark/light theme switching
 - **Animation & Motion:** Framer Motion (respecting `prefers-reduced-motion: reduce`)
@@ -24,6 +24,8 @@
 ## 4. Build & Gate Verification
 - **Static Build:** `npm run build` generates 15 static HTML routes.
 - **Type Checking:** `npx tsc --noEmit` validates clean TypeScript code.
+- **Tests and evals:** `npm test` runs the Vitest suites under `tests/`.
+- **Build runtime trace:** the `prebuild` lifecycle logs `process.version` for local and Vercel build verification.
 - **Runtime Standards:** Zero unhandled promise rejections, zero console errors.
 
 ## 5. Deployment Configuration
