@@ -32,7 +32,7 @@ Welcome to the repository for Abraham John's personal engineering and cybersecur
 ## 🛠️ Local Development & Setup
 
 ### Prerequisites
-Make sure you have [Node.js 20+](https://nodejs.org/) installed.
+Make sure you have [Node.js 24.x](https://nodejs.org/) installed.
 
 ### Installation & Run
 ```bash
@@ -48,6 +48,9 @@ npm run dev
 
 # 4. Run production build
 npm run build
+
+# 5. Run gate tests and evals
+npm test
 ```
 
 Open your browser and navigate to `http://localhost:3000`.
